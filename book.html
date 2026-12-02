@@ -1,0 +1,1429 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a table — Oak &amp; Barrel</title>
+  <meta name="description" content="Pick your table at Oak & Barrel on our 3D floor plan. Choose your party size, date and time and see which tables are free. Open Tuesday to Sunday, 12:00–22:00.">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%230A0A0A'/%3E%3Ccircle cx='20' cy='20' r='12' fill='none' stroke='%23F47B20' stroke-width='3'/%3E%3C/svg%3E">
+
+  <style>
+    /* Tokens: see docs/DESIGN.md */
+    :root {
+      --coal: #0A0A0A;
+      --char: #1A1A1A;
+      --slate: #151515;
+      --line: rgba(255, 255, 255, .08);
+      --bone: #F4F1EC;
+      --ash: #A29D96;
+      --ember: #F47B20;
+      --ember-hi: #FF9443;
+      --paper: #FFFFFF;
+      --ink: #151515;
+
+      --display: "Playfair Display", Georgia, "Times New Roman", serif;
+      --text: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+      --t-h2: clamp(36px, 4.6vw, 56px);
+      --t-h3: 24px;
+      --t-lead: 19px;
+      --t-body: 17px;
+      --t-small: 14px;
+
+      --max: 1200px;
+      --nav-h: 65px;
+      --card-w: 370px;
+      --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 84px; }
+    body {
+      margin: 0; overflow-x: clip;
+      background: var(--coal); color: var(--bone);
+      font: 400 var(--t-body)/1.6 var(--text);
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; }
+    h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; line-height: 1.08; letter-spacing: -.01em; margin: 0; }
+    p { margin: 0; }
+    :focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; border-radius: 6px; }
+
+    .wrap { width: min(var(--max), 100% - 48px); margin-inline: auto; }
+    .textured { position: relative; background-color: var(--char); isolation: isolate; }
+    .textured::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background-image: var(--noise); opacity: .07;
+    }
+
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: 14px; min-height: 52px;
+      padding: 6px 6px 6px 22px; border-radius: 999px;
+      font: 600 16px/1 var(--text); text-decoration: none; cursor: pointer; border: 0;
+      transition: background .2s ease, border-color .2s ease;
+    }
+    .btn-primary { background: var(--ember); color: var(--ink); }
+    .btn-primary:hover { background: var(--ember-hi); }
+    .btn-dot { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--coal); color: var(--bone); }
+    .btn-dot svg { width: 18px; height: 18px; transition: transform .2s ease; }
+    .btn:hover .btn-dot svg { transform: translate(2px, -2px); }
+    .btn-sm { min-height: 44px; padding: 6px 6px 6px 18px; font-size: 15px; gap: 12px; }
+    .btn-sm .btn-dot { width: 32px; height: 32px; }
+    .btn-sm .btn-dot svg { width: 15px; height: 15px; }
+    .btn-ghost { padding: 6px 22px; color: var(--bone); border: 1px solid rgba(255,255,255,.22); background: transparent; }
+    .btn-ghost:hover { border-color: var(--bone); }
+    .btn-ghost.btn-sm { padding: 6px 18px; }
+
+    /* ---------- Nav ---------- */
+    .nav { position: fixed; inset: 0 0 auto; z-index: 50; padding: 10px 0; background: rgba(10,10,10,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .wordmark { font: 500 24px/1 var(--display); text-decoration: none; color: var(--bone); position: relative; z-index: 2; }
+    .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a:not(.btn) { color: rgba(244,241,236,.78); text-decoration: none; font-size: 16px; transition: color .2s; }
+    .nav-links a:not(.btn):hover { color: var(--bone); }
+    .nav-links li:last-child { margin-left: 8px; }
+    .nav-toggle { display: none; position: relative; z-index: 2; background: none; border: 0; color: var(--bone); padding: 8px; cursor: pointer; }
+    .nav-toggle svg { width: 28px; height: 28px; }
+
+    /* ---------- Full-screen planner ---------- */
+    body { height: 100svh; overflow: hidden; }
+    .planner { position: fixed; inset: var(--nav-h) 0 0 0; overflow: hidden; }
+    .map { position: absolute; inset: 0; touch-action: none; isolation: isolate; z-index: 0; }
+    .map canvas { display: block; width: 100%; height: 100%; outline: none; }
+    .map.hovering { cursor: pointer; }
+    .labels { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+    .ov { position: absolute; z-index: 5; }
+
+    .map-status {
+      position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; padding: 24px;
+      font: italic 400 var(--t-lead)/1.4 var(--display); color: var(--ash); text-align: center; pointer-events: none;
+    }
+    .map-status[hidden] { display: none; }
+    .map-status .floating { font: 400 var(--t-body)/1.5 var(--text); font-style: normal; color: var(--bone); max-width: 22em; }
+    .map-status .floating b { display: block; font: 400 22px/1.2 var(--display); margin-bottom: 4px; }
+
+    .floating {
+      background: rgba(21,21,21,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--line); border-radius: 18px; padding: 22px 26px;
+    }
+
+    /* Filter bar (dark overlay) */
+    .visit { top: 16px; left: 16px; right: calc(var(--card-w) + 32px); padding: 14px 20px 16px; }
+    .visit-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .visit-toggle { display: none; }
+    .visit-row { display: flex; align-items: flex-end; gap: 14px 28px; flex-wrap: wrap; }
+    .visit-row h1 { font-size: 30px; white-space: nowrap; margin-right: auto; align-self: center; }
+    .visit-body { display: flex; align-items: flex-end; gap: 14px 14px; flex-wrap: wrap; }
+    .dfield { display: grid; gap: 5px; }
+    .dfield label, .dfield .field-label { font-size: 13px; color: var(--ash); }
+    .dfield input, .dfield select {
+      min-height: 44px; padding: 8px 12px; border-radius: 10px; color-scheme: dark;
+      font: 400 15px/1.3 var(--text); color: var(--bone); background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.16); transition: border-color .2s, box-shadow .2s;
+    }
+    .dfield input { width: 156px; }
+    .dfield select#time { width: 96px; }
+    .dfield select#zone { width: 150px; }
+    .dfield input:focus, .dfield select:focus { outline: none; border-color: var(--ember); box-shadow: 0 0 0 2px var(--ember); }
+    .dfield option { background: var(--slate); color: var(--bone); }
+    .dfield .invalid { border-color: var(--bone); }
+    .stepper { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 44px; width: 150px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.05); border-radius: 10px; padding: 2px; }
+    .stepper button { width: 40px; height: 38px; border-radius: 8px; border: 0; background: transparent; color: var(--bone); cursor: pointer; display: grid; place-items: center; }
+    .stepper button:hover:not(:disabled) { background: rgba(255,255,255,.08); }
+    .stepper button:disabled { color: rgba(244,241,236,.25); cursor: default; }
+    .stepper svg { width: 18px; height: 18px; }
+    .stepper output { font: 600 15px/1 var(--text); white-space: nowrap; }
+    .date-hint { font-size: 13px; color: var(--bone); flex-basis: 100%; }
+    .date-hint[hidden] { display: none; }
+
+    /* Map bar: legend, hint, reset */
+    .map-bar { left: 16px; bottom: 16px; right: calc(var(--card-w) + 32px); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; pointer-events: none; }
+    .map-bar > * { pointer-events: auto; }
+    .legend { padding: 10px 16px; list-style: none; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--ash); border-radius: 999px; }
+    .legend li { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .sw { width: 16px; height: 16px; border-radius: 50%; flex: none; }
+    .sw-free { border: 2px solid rgba(244,241,236,.7); }
+    .sw-sel { border: 3px solid var(--ember); }
+    .sw-booked { background: #2E2620; border: 1px solid rgba(255,255,255,.14); position: relative; }
+    .sw-booked::after { content: ""; position: absolute; left: 4px; top: 4px; width: 6px; height: 6px; background: #E9E4DC; border-radius: 1px; }
+    .sw-nofit { background: #2E2620; opacity: .5; }
+    .map-hint { font-size: 13px; color: var(--ash); text-shadow: 0 1px 6px #000; }
+    #resetView { background: rgba(21,21,21,.8); white-space: nowrap; }
+
+    /* Table + zone labels (CSS2D) */
+    .tlabel {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px;
+      font: 600 13px/1 var(--text); color: var(--bone); white-space: nowrap;
+      background: rgba(21,21,21,.88); border: 1px solid rgba(255,255,255,.16);
+      cursor: pointer; pointer-events: auto; user-select: none;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .tlabel small { font-size: 12px; font-weight: 400; color: var(--ash); }
+    .tlabel.is-hover { border-color: var(--bone); }
+    .tlabel.is-selected { background: var(--ember); border-color: var(--ember); color: var(--ink); }
+    .tlabel.is-selected small { color: var(--ink); }
+    .tlabel.is-booked { color: var(--ash); font-weight: 400; padding: 4px 8px; font-size: 12px; background: rgba(21,21,21,.72); border-color: transparent; cursor: default; pointer-events: none; }
+    .tlabel.is-nofit { color: var(--ash); font-weight: 400; padding: 4px 8px; font-size: 12px; opacity: .6; background: rgba(21,21,21,.6); border-color: transparent; pointer-events: none; }
+    .tlabel.is-nofit small { display: none; }
+    .tlabel.is-closed { display: none; }
+    .zlabel { font: italic 400 15px/1 var(--display); color: var(--ash); white-space: nowrap; pointer-events: none; text-shadow: 0 1px 8px #000; }
+
+    /* ---------- Table card (paper, floats right) ---------- */
+    .card { background: var(--paper); color: var(--ink); border-radius: 16px; padding: 24px 24px 26px; }
+    .table-card { top: 16px; right: 16px; max-height: calc(100% - 32px); width: var(--card-w); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; box-shadow: 0 30px 60px -20px #000; }
+    .card h2 { font-size: 26px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: grid; gap: 6px; align-content: start; }
+    .field.full { grid-column: 1 / -1; }
+    .field > label { font-size: var(--t-small); font-weight: 600; color: #3a3631; }
+    .field input, .field textarea {
+      width: 100%; min-height: 48px; padding: 11px 14px; border-radius: 10px;
+      font: 400 16px/1.4 var(--text); color: var(--ink); background: #fff;
+      border: 1px solid #DEDAD4; transition: border-color .2s, box-shadow .2s;
+    }
+    .field textarea { min-height: 76px; resize: vertical; }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--ember); box-shadow: 0 0 0 2px var(--ember); }
+    .field .invalid { border-color: #C2410C; }
+
+    .chip-btn {
+      display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px;
+      border: 1px solid #DEDAD4; background: #fff; color: var(--ink); font: 400 14px/1.2 var(--text);
+      cursor: pointer; user-select: none; white-space: nowrap; transition: background .2s, color .2s, border-color .2s;
+    }
+    .chip-btn[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .chip-btn small { color: #77726c; font-size: 13px; }
+    .chip-btn[aria-pressed="true"] small { color: #cfcac2; }
+    .chip-btn:hover { border-color: var(--ink); }
+
+    .summary { font: 400 20px/1.3 var(--display); margin: 8px 0 4px; }
+    .summary-sub { color: #615c55; font-size: 14px; margin-bottom: 14px; }
+    .free-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .empty { color: #615c55; font-size: 15px; background: #F7F5F1; border-radius: 10px; padding: 14px 16px; white-space: normal; }
+    .empty a { color: var(--ink); font-weight: 600; }
+
+    .chosen { margin-top: 22px; padding-top: 20px; border-top: 1px solid #EAE6E0; }
+    .chosen[hidden] { display: none; }
+    .chosen h3 { font-size: 24px; }
+    .chosen .meta { font-size: 14px; color: #615c55; margin: 4px 0 8px; }
+    .chosen .blurb { font-size: 15px; color: #3a3631; margin-bottom: 16px; }
+    .card .btn-primary { width: 100%; justify-content: space-between; margin-top: 18px; }
+    .card-foot { margin-top: 22px; padding-top: 16px; border-top: 1px solid #EAE6E0; font-size: 13px; color: #615c55; }
+    .card-foot a { color: var(--ink); }
+    .success { display: none; outline: none; }
+    .success.show { display: block; }
+    .success h2 { margin-bottom: 10px; }
+    .success p { color: #615c55; margin-bottom: 18px; }
+    .success .btn-ghost { color: var(--ink); border-color: #DEDAD4; }
+    .success .btn-ghost:hover { border-color: var(--ink); }
+
+    /* ---------- Responsive ---------- */
+    @media (min-width: 861px) {
+      .bottom-stack { display: contents; }
+      .visit-head { display: none; }
+    }
+    @media (max-width: 1180px) {
+      :root { --card-w: 330px; }
+      .visit-row h1 { font-size: 26px; }
+      .map-hint { display: none; }
+    }
+    @media (max-width: 860px) {
+      .nav-toggle { display: block; }
+      .nav-links {
+        position: fixed; inset: 0 0 auto; padding: 88px max(16px, (100% - var(--max)) / 2) 28px;
+        flex-direction: column; align-items: flex-start; gap: 6px;
+        background: var(--coal); border-bottom: 1px solid var(--line);
+        transform: translateY(-100%); visibility: hidden;
+        transition: transform .35s ease, visibility 0s linear .35s;
+      }
+      .nav-links.open { transform: none; visibility: visible; transition: transform .35s ease; }
+      .nav-links li { width: 100%; }
+      .nav-links a:not(.btn) { display: block; padding: 10px 0; font: 400 26px/1.2 var(--display); color: var(--bone); }
+      .nav-links li:last-child { margin: 16px 0 0; }
+
+      /* Filters collapse into a summary bar */
+      .visit { top: 10px; left: 10px; right: 10px; padding: 8px 8px 8px 16px; border-radius: 16px; }
+      .visit-head h1 { font-size: 20px; white-space: nowrap; }
+      .visit-toggle {
+        display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 999px;
+        border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.05); color: var(--bone);
+        font: 400 14px/1.2 var(--text); cursor: pointer; text-align: left; min-width: 0;
+      }
+      .visit-toggle span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .visit-toggle svg { width: 16px; height: 16px; flex: none; transition: transform .2s; }
+      .visit[data-open="true"] .visit-toggle svg { transform: rotate(180deg); }
+      .visit-row { display: block; }
+      .visit-row h1 { display: none; }
+      .visit-body { display: none; margin: 10px 8px 6px 0; }
+      .visit[data-open="true"] .visit-body { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .dfield input, .dfield select#time, .dfield select#zone, .stepper { width: 100%; }
+
+      /* Bottom stack: legend + reset above a sheet */
+      .bottom-stack { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 5; display: flex; flex-direction: column; gap: 8px; max-height: 54%; }
+      .bottom-stack .ov { position: static; }
+      .map-bar { justify-content: space-between; flex-wrap: nowrap; flex: none; }
+      .legend { padding: 8px 12px; gap: 10px; font-size: 11px; flex-wrap: nowrap; }
+      .legend li { gap: 5px; }
+      .sw { width: 13px; height: 13px; }
+      .sw-booked::after { left: 3px; top: 3px; width: 5px; height: 5px; }
+      .legend .lg-nofit { display: none; }
+      .table-card { width: auto; max-height: none; min-height: 0; padding: 16px 16px 18px; }
+      .card h2#tableTitle { display: none; }
+      .summary { margin-top: 0; font-size: 18px; }
+      .summary-sub { margin-bottom: 10px; }
+      .free-list { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; touch-action: pan-x pan-y; }
+      .card-foot { margin-top: 16px; padding-top: 12px; }
+    }
+    @media (max-width: 560px) {
+      :root { --t-body: 16px; }
+      .wrap { width: calc(100% - 32px); }
+      .grid2 { grid-template-columns: 1fr; }
+      .tlabel { padding: 5px 8px; font-size: 12px; }
+      .tlabel small { display: none; }
+      .zlabel { font-size: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <nav class="wrap" aria-label="Main">
+      <a href="index.html" class="wordmark">Oak &amp; Barrel</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#menu">Menu</a></li>
+        <li><a href="index.html#taps">On tap</a></li>
+        <li><a href="index.html#family">Families</a></li>
+        <li><a href="index.html#visit">Visit</a></li>
+        <li><a href="book.html" class="btn btn-primary btn-sm" aria-current="page">Book a table<span class="btn-dot"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="planner textured" id="planner">
+    <div class="map" id="map" role="img" aria-label="3D floor plan of Oak & Barrel. Free tables are lit and can be chosen; the same tables are listed under Your table."></div>
+    <div class="map-status" id="mapStatus">Setting the tables…</div>
+
+    <!-- Filters -->
+    <section class="ov visit floating" id="visit" data-open="false" aria-labelledby="pageTitle">
+      <div class="visit-head">
+        <h1 aria-hidden="true">Pick your table</h1>
+        <button type="button" class="visit-toggle" id="visitToggle" aria-expanded="false" aria-controls="visitBody">
+          <span id="visitSummary">Your visit</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
+      <div class="visit-row">
+        <h1 id="pageTitle">Pick your table</h1>
+        <div class="visit-body" id="visitBody">
+          <div class="dfield"><label for="date">Date</label><input id="date" type="date" aria-describedby="dateHint"></div>
+          <div class="dfield"><label for="time">Time</label><select id="time"></select></div>
+          <div class="dfield">
+            <span class="field-label" id="partyLabel">Party size</span>
+            <div class="stepper" role="group" aria-labelledby="partyLabel">
+              <button type="button" id="partyMinus" aria-label="One fewer guest"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
+              <output id="party" aria-live="polite">2 guests</output>
+              <button type="button" id="partyPlus" aria-label="One more guest"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+            </div>
+          </div>
+          <div class="dfield"><label for="zone">Seating</label><select id="zone"></select></div>
+          <small class="date-hint" id="dateHint" hidden>We're closed on Mondays. Pick a day from Tuesday to Sunday.</small>
+        </div>
+      </div>
+    </section>
+
+    <div class="bottom-stack" id="bottomStack">
+      <!-- Legend + view controls -->
+      <div class="ov map-bar" id="mapBar">
+        <ul class="legend floating" aria-hidden="true">
+          <li><span class="sw sw-free"></span>Free</li>
+          <li><span class="sw sw-sel"></span>Your pick</li>
+          <li><span class="sw sw-booked"></span>Booked</li>
+          <li class="lg-nofit"><span class="sw sw-nofit"></span>Not your size</li>
+        </ul>
+        <span class="map-hint">Drag to look around. Scroll or pinch to zoom.</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="resetView">Reset view</button>
+      </div>
+
+      <!-- Table choice + request -->
+      <section class="ov card table-card" id="tableCard" aria-labelledby="tableTitle">
+        <form id="requestForm" novalidate>
+          <h2 id="tableTitle">Your table</h2>
+          <p class="summary" id="summary" aria-live="polite"></p>
+          <p class="summary-sub" id="summarySub"></p>
+          <ul class="free-list" id="freeList" aria-label="Free tables"></ul>
+
+          <div class="chosen" id="chosen" hidden>
+            <h3 id="chosenName"></h3>
+            <p class="meta" id="chosenMeta"></p>
+            <p class="blurb" id="chosenBlurb"></p>
+            <div class="grid2">
+              <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+              <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+              <div class="field full"><label for="notes">Notes</label><textarea id="notes" name="notes" placeholder="High chair, allergies, a name for the birthday candle"></textarea></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Request this table<span class="btn-dot"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+          </div>
+          <p class="card-foot">More than 10 of you, or rather talk to us? Call <a href="tel:+15550142">+1 555 0142</a>. 1 Barrel Lane, Riverside.</p>
+        </form>
+        <div class="success" id="success" role="status" aria-live="polite" tabindex="-1">
+          <h2>Table requested</h2>
+          <p id="successMsg"></p>
+          <button type="button" class="btn btn-ghost" id="again">Book another table</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Booking state + form (works without the 3D map) -->
+  <script>
+    // Mobile menu
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    const setMenu = open => {
+      links.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open);
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    toggle.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+    // ---- Floor plan data (demo). Positions are metres on the floor plan, x east, z south.
+    const ZONES = {
+      fire:   { name: 'Fireside',     table: 'Fireside table',   blurb: 'Right by the hearth. The warmest seats in the house.' },
+      booth:  { name: 'Booths',       table: 'Booth',            blurb: 'A roomy leather booth on the east wall, with space for high chairs and a stroller.' },
+      window: { name: 'Window',       table: 'Window table',     blurb: 'A quiet table for two looking out on Barrel Lane.' },
+      sushi:  { name: 'Sushi bar',    table: 'Sushi bar seats',  blurb: 'Two stools at the counter, watching the sushi chefs at work.' },
+      dining: { name: 'Dining room',  table: 'Dining room table', blurb: 'In the middle of the room, under the brass pendants.' },
+      family: { name: 'Big tables',   table: 'Family table',     blurb: 'Plenty of room for the whole family, with space for high chairs.' },
+    };
+    const TABLES = [
+      { id: 'F1', zone: 'fire',   seats: 2,  x: -11.2, z: -3.6, shape: 'round' },
+      { id: 'F2', zone: 'fire',   seats: 4,  x: -10.7, z: 0,    shape: 'round' },
+      { id: 'F3', zone: 'fire',   seats: 2,  x: -11.2, z: 3.6,  shape: 'round' },
+      { id: 'D1', zone: 'dining', seats: 4,  x: -6.8,  z: -2.4, shape: 'square' },
+      { id: 'D2', zone: 'dining', seats: 4,  x: -3.4,  z: -2.6, shape: 'square' },
+      { id: 'D3', zone: 'dining', seats: 4,  x: 3.4,   z: -2.6, shape: 'square' },
+      { id: 'D4', zone: 'dining', seats: 4,  x: 6.8,   z: -2.4, shape: 'square' },
+      { id: 'R1', zone: 'family', seats: 10, x: 0,     z: 0.9,  shape: 'bigRound' },
+      { id: 'L1', zone: 'family', seats: 8,  x: -6,    z: 3.7,  shape: 'long' },
+      { id: 'L2', zone: 'family', seats: 8,  x: 6,     z: 3.7,  shape: 'long' },
+      { id: 'B1', zone: 'booth',  seats: 6,  x: 0,     z: -2.6, shape: 'booth' },
+      { id: 'B2', zone: 'booth',  seats: 6,  x: 0,     z: 1.2,  shape: 'booth' },
+      { id: 'B3', zone: 'booth',  seats: 8,  x: 0,     z: 5.1,  shape: 'booth' },
+      { id: 'W1', zone: 'window', seats: 2,  x: -10,   z: 7.5,  shape: 'square2' },
+      { id: 'W2', zone: 'window', seats: 2,  x: -7,    z: 7.5,  shape: 'square2' },
+      { id: 'W3', zone: 'window', seats: 2,  x: 4.8,   z: 7.5,  shape: 'square2' },
+      { id: 'W4', zone: 'window', seats: 2,  x: 7.8,   z: 7.5,  shape: 'square2' },
+      { id: 'S1', zone: 'sushi',  seats: 2,  x: 3.6,   z: -5.35, shape: 'stools' },
+      { id: 'S2', zone: 'sushi',  seats: 2,  x: 6.1,   z: -5.35, shape: 'stools' },
+      { id: 'S3', zone: 'sushi',  seats: 2,  x: 8.6,   z: -5.35, shape: 'stools' },
+      { id: 'S4', zone: 'sushi',  seats: 2,  x: 11.1,  z: -5.35, shape: 'stools' },
+    ];
+    const MAX_PARTY = 10;
+
+    // ---- Demo availability: stable pseudo-random per date + time + table
+    const hash = str => {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+      h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); h ^= h >>> 15;
+      return (h >>> 0) / 4294967296;
+    };
+    const busyness = (date, time) => {
+      const day = new Date(date + 'T12:00').getDay();
+      const hour = +time.slice(0, 2);
+      let p = .3;
+      if (hour >= 18 && hour <= 20) p += .18;
+      if ((day === 5 || day === 6) && hour >= 18) p += .2;
+      if (day === 0 && hour >= 12 && hour <= 14) p += .15;
+      if (day >= 2 && day <= 4 && hour < 17) p -= .15;
+      return p;
+    };
+    const fits = (t, party) => t.seats >= party && t.seats - party <= 2;
+
+    // ---- State
+    const pad = n => String(n).padStart(2, '0');
+    const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const SLOTS = [];
+    for (let m = 12 * 60; m <= 21 * 60; m += 30) SLOTS.push(`${pad(m / 60 | 0)}:${pad(m % 60)}`);
+
+    const now = new Date();
+    const nowSlot = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    const firstDay = new Date(now);
+    if (nowSlot > SLOTS[SLOTS.length - 1]) firstDay.setDate(firstDay.getDate() + 1);
+    if (firstDay.getDay() === 1) firstDay.setDate(firstDay.getDate() + 1);
+
+    const state = { date: iso(firstDay), time: '19:00', party: 2, zone: 'any', selected: null, status: {} };
+    const listeners = [];
+    const booking = window.booking = {
+      TABLES, ZONES, state,
+      subscribe(fn) { listeners.push(fn); fn(state); },
+      select(id) {
+        if (id && state.status[id] !== 'free') return;
+        state.selected = id;
+        update();
+        if (id) {
+          setVisitOpen(false);
+          const card = document.getElementById('tableCard');
+          card.scrollTo({ top: document.getElementById('chosen').offsetTop - 12, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        }
+      },
+    };
+
+    const els = {
+      date: document.getElementById('date'), time: document.getElementById('time'),
+      party: document.getElementById('party'), minus: document.getElementById('partyMinus'), plus: document.getElementById('partyPlus'),
+      dateHint: document.getElementById('dateHint'), zones: document.getElementById('zone'),
+      summary: document.getElementById('summary'), summarySub: document.getElementById('summarySub'),
+      list: document.getElementById('freeList'), chosen: document.getElementById('chosen'),
+    };
+    const isMonday = v => new Date(v + 'T12:00').getDay() === 1;
+    const prettyDate = v => new Date(v + 'T12:00').toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+    const guests = n => `${n} guest${n === 1 ? '' : 's'}`;
+
+    // Date
+    els.date.min = iso(now);
+    els.date.value = state.date;
+    els.date.addEventListener('change', () => { if (els.date.value) { state.date = els.date.value; fillTimes(); update(); } });
+
+    // Times (past slots disabled for today)
+    function fillTimes() {
+      const today = state.date === iso(now);
+      els.time.innerHTML = SLOTS.map(s => `<option ${today && s <= nowSlot ? 'disabled' : ''}>${s}</option>`).join('');
+      const ok = [...els.time.options].filter(o => !o.disabled).map(o => o.value);
+      if (!ok.includes(state.time)) state.time = ok.find(s => s >= '19:00') || ok[0] || SLOTS[0];
+      els.time.value = state.time;
+    }
+    fillTimes();
+    els.time.addEventListener('change', () => { state.time = els.time.value; update(); });
+
+    // Party
+    const setParty = n => { state.party = Math.min(MAX_PARTY, Math.max(1, n)); update(); };
+    els.minus.addEventListener('click', () => setParty(state.party - 1));
+    els.plus.addEventListener('click', () => setParty(state.party + 1));
+
+    // Zones
+    els.zones.innerHTML = [['any', 'Anywhere'], ...Object.entries(ZONES).map(([k, z]) => [k, z.name])]
+      .map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
+    els.zones.addEventListener('change', () => { state.zone = els.zones.value; update(); });
+
+    // Mobile: filters collapse into a summary button
+    const visit = document.getElementById('visit');
+    const visitToggle = document.getElementById('visitToggle');
+    function setVisitOpen(open) {
+      visit.dataset.open = open;
+      visitToggle.setAttribute('aria-expanded', open);
+    }
+    visitToggle.addEventListener('click', () => setVisitOpen(visit.dataset.open !== 'true'));
+
+    function computeStatus() {
+      const closed = isMonday(state.date);
+      const p = busyness(state.date, state.time);
+      for (const t of TABLES) {
+        let s;
+        if (closed) s = 'closed';
+        else if (!fits(t, state.party) || (state.zone !== 'any' && t.zone !== state.zone)) s = 'nofit';
+        else if (hash(`${state.date}|${state.time}|${t.id}`) < p) s = 'booked';
+        else s = 'free';
+        state.status[t.id] = s;
+      }
+      if (state.selected && state.status[state.selected] !== 'free') state.selected = null;
+      return closed;
+    }
+
+    const tableName = t => `${ZONES[t.zone].table} ${t.id}`;
+
+    function update() {
+      const closed = computeStatus();
+      els.party.textContent = guests(state.party);
+      const shortDate = new Date(state.date + 'T12:00').toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+      document.getElementById('visitSummary').textContent = `${shortDate} · ${state.time} · ${guests(state.party)}`;
+      els.minus.disabled = state.party <= 1;
+      els.plus.disabled = state.party >= MAX_PARTY;
+      els.dateHint.hidden = !closed;
+      els.date.classList.toggle('invalid', closed);
+
+      const free = TABLES.filter(t => state.status[t.id] === 'free');
+      const when = closed ? prettyDate(state.date) : `${prettyDate(state.date)} at ${state.time}`;
+      if (closed) {
+        els.summary.textContent = "We're closed on Mondays";
+        els.summarySub.textContent = 'Pick a day from Tuesday to Sunday to see free tables.';
+      } else {
+        els.summary.textContent = free.length
+          ? `${free.length} table${free.length === 1 ? '' : 's'} free for ${guests(state.party)}`
+          : `No tables free for ${guests(state.party)}`;
+        els.summarySub.textContent = `${when}. ${free.length ? 'Tap a lit table on the map or pick one here.' : ''}`;
+      }
+
+      if (!closed && !free.length) {
+        const anyZone = state.zone !== 'any';
+        els.list.innerHTML = `<li class="empty">${anyZone ? 'Nothing free in that part of the room. Try <b>Anywhere</b>, or ' : 'Try '}another time, or call us on <a href="tel:+15550142">+1 555 0142</a> and we'll find you a spot.</li>`;
+      } else {
+        els.list.innerHTML = free.map(t =>
+          `<li><button type="button" class="chip-btn" data-id="${t.id}" aria-pressed="${state.selected === t.id}">${t.id} <small>${ZONES[t.zone].name.replace(/s$/, '')} · ${t.seats} seats</small></button></li>`
+        ).join('');
+      }
+
+      const t = TABLES.find(t => t.id === state.selected);
+      els.chosen.hidden = !t;
+      if (t) {
+        document.getElementById('chosenName').textContent = tableName(t);
+        document.getElementById('chosenMeta').textContent = `Seats ${t.seats} · ${guests(state.party)} · ${when}`;
+        document.getElementById('chosenBlurb').textContent = ZONES[t.zone].blurb;
+      }
+      listeners.forEach(fn => fn(state));
+    }
+    els.list.addEventListener('click', e => {
+      const b = e.target.closest('[data-id]');
+      if (b) booking.select(state.selected === b.dataset.id ? null : b.dataset.id);
+    });
+
+    // Request form (front-end only)
+    const form = document.getElementById('requestForm');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const bad = [...form.querySelectorAll('[required]')].find(f => !f.value.trim());
+      if (bad) { bad.classList.add('invalid'); bad.focus(); return; }
+      const t = TABLES.find(t => t.id === state.selected);
+      if (!t) return;
+      const first = form.elements.name.value.trim().split(' ')[0];
+      document.getElementById('successMsg').textContent =
+        `Thanks, ${first}. We've noted ${tableName(t)} for ${guests(state.party)} on ${prettyDate(state.date)} at ${state.time}. We'll text you to confirm shortly.`;
+      form.hidden = true;
+      document.getElementById('success').classList.add('show');
+      document.getElementById('success').focus?.();
+    });
+    form.querySelectorAll('[required]').forEach(f => f.addEventListener('input', () => f.classList.remove('invalid')));
+    document.getElementById('again').addEventListener('click', () => {
+      form.reset(); form.hidden = false;
+      document.getElementById('success').classList.remove('show');
+      booking.select(null);
+    });
+
+    update();
+  </script>
+
+  <!-- 3D floor plan -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+    import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const { TABLES, state } = window.booking;
+    const mapEl = document.getElementById('map');
+    const statusEl = document.getElementById('mapStatus');
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Scene palette — docs/DESIGN.md › 3D floor plan
+    const C = {
+      oakFloor: 0x3A2A1E, oak: 0x8A5E3B, oakDim: 0x2E2620, leather: 0x5A3424, brass: 0xB08A55,
+      stone: 0x3B3733, foliage: 0x2F3B2A, porcelain: 0xE9E4DC, char: 0x1A1A1A, coal: 0x0A0A0A,
+      bone: 0xF4F1EC, ember: 0xF47B20, emberHi: 0xFF9443,
+    };
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch (err) {
+      statusEl.textContent = "Your browser can't show the 3D floor plan. You can still pick a free table from the list.";
+      throw err;
+    }
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.4;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
+    mapEl.appendChild(renderer.domElement);
+
+    const labelRenderer = new CSS2DRenderer();
+    labelRenderer.domElement.className = 'labels';
+    mapEl.appendChild(labelRenderer.domElement);
+
+    const scene = new THREE.Scene();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environmentIntensity = 0.3;
+
+    const camera = new THREE.PerspectiveCamera(32, 1, 0.5, 200);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = !reduceMotion;
+    controls.dampingFactor = 0.08;
+    controls.minDistance = 10;
+    controls.maxDistance = 70;
+    controls.minPolarAngle = 0.12;
+    controls.maxPolarAngle = 1.2;
+    controls.screenSpacePanning = false;
+
+    // ---------- Procedural textures ----------
+    const maxAniso = renderer.capabilities.getMaxAnisotropy();
+    function canvasTex(size, draw, repeat = [1, 1], srgb = true) {
+      const c = document.createElement('canvas');
+      c.width = c.height = size;
+      draw(c.getContext('2d'), size);
+      const t = new THREE.CanvasTexture(c);
+      if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.repeat.set(...repeat);
+      t.anisotropy = maxAniso;
+      return t;
+    }
+    let s = 11;
+    const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+
+    const floorTex = canvasTex(1024, (g, n) => {
+      const pw = 64; // plank width
+      for (let x = 0; x < n; x += pw) {
+        let y = -rnd() * 400;
+        while (y < n) {
+          const len = 260 + rnd() * 300;
+          const l = 15 + rnd() * 7, h = 26 + rnd() * 6;
+          g.fillStyle = `hsl(${h} 32% ${l}%)`;
+          g.fillRect(x, y, pw, len);
+          g.globalAlpha = .08;
+          for (let i = 0; i < 14; i++) {
+            g.strokeStyle = rnd() > .5 ? '#000' : '#6b4a33';
+            g.lineWidth = .6 + rnd() * 1.4;
+            const gx = x + 4 + rnd() * (pw - 8);
+            g.beginPath(); g.moveTo(gx, y); g.bezierCurveTo(gx + rnd() * 6 - 3, y + len / 3, gx + rnd() * 6 - 3, y + len * .66, gx, y + len); g.stroke();
+          }
+          g.globalAlpha = 1;
+          g.fillStyle = 'rgba(0,0,0,.55)';
+          g.fillRect(x, y, pw, 2);
+          y += len;
+        }
+        g.fillStyle = 'rgba(0,0,0,.6)';
+        g.fillRect(x, 0, 2, n);
+      }
+    }, [3.5, 2.2]);
+
+    const noiseTex = (base, spread, repeat) => canvasTex(256, (g, n) => {
+      const img = g.createImageData(n, n);
+      for (let i = 0; i < img.data.length; i += 4) {
+        const v = base + (rnd() - .5) * spread;
+        img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255;
+      }
+      g.putImageData(img, 0, 0);
+    }, repeat);
+    const plasterTex = noiseTex(235, 30, [6, 2]);
+    const stoneTex = canvasTex(512, (g, n) => {
+      g.fillStyle = '#d8d4cf'; g.fillRect(0, 0, n, n);
+      const rows = 8, rh = n / rows;
+      for (let r = 0; r < rows; r++) {
+        let x = -rnd() * 60;
+        while (x < n) {
+          const w = 50 + rnd() * 70, v = 170 + rnd() * 70;
+          g.fillStyle = `rgb(${v},${v - 4},${v - 8})`;
+          g.fillRect(x + 3, r * rh + 3, w - 6, rh - 6);
+          x += w;
+        }
+      }
+    }, [1, 1]);
+    const tileTex = canvasTex(256, (g, n) => {
+      g.fillStyle = '#2a2826'; g.fillRect(0, 0, n, n);
+      const k = n / 4;
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+        const v = 205 + rnd() * 40;
+        g.fillStyle = `rgb(${v},${v},${v - 4})`;
+        g.fillRect(i * k + 2, j * k + 2, k - 4, k - 4);
+      }
+    }, [14, 1.2]);
+
+    // ---------- Materials ----------
+    const std = (color, roughness = .7, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness, ...extra });
+    const M = {
+      floor: std(0xffffff, .72, { map: floorTex }),
+      slab: std(0x141210, .95),
+      wall: std(0x3a322c, .95, { map: plasterTex }),
+      stone: std(C.stone, .95, { map: stoneTex }),
+      tile: std(0x3a3633, .55, { map: tileTex }),
+      oak: std(C.oak, .5),
+      oakSel: std(C.oak, .5, { emissive: C.ember, emissiveIntensity: .18 }),
+      oakDim: std(C.oakDim, .75),
+      leather: std(C.leather, .55),
+      leatherDim: std(0x241a15, .8),
+      brass: std(C.brass, .32, { metalness: .85 }),
+      steel: std(0x3a3a3a, .38, { metalness: .75 }),
+      porcelain: std(C.porcelain, .3),
+      foliage: std(C.foliage, .85, { flatShading: true }),
+      soil: std(0x1b1410, 1),
+      coal: std(C.coal, .9),
+      glass: std(0xffffff, .05, { transparent: true, opacity: .12, metalness: .1 }),
+      salmon: std(0xF59A6C, .45),
+      steak: std(0x7a3a22, .6),
+      ember: new THREE.MeshStandardMaterial({ color: 0x1a0800, emissive: C.ember, emissiveIntensity: 2.4, roughness: 1 }),
+      flame: new THREE.MeshStandardMaterial({ color: 0x000000, emissive: C.emberHi, emissiveIntensity: 3.2, roughness: 1 }),
+      bulb: new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffd6a0, emissiveIntensity: 4 }),
+      lamp: new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffc98a, emissiveIntensity: 1.6 }),
+    };
+
+    // ---------- Helpers ----------
+    const G = {
+      chairSeat: new RoundedBoxGeometry(.46, .07, .46, 2, .025),
+      chairBack: new RoundedBoxGeometry(.46, .44, .06, 2, .025),
+      leg: new THREE.CylinderGeometry(.018, .018, .44, 8),
+      plate: new THREE.CylinderGeometry(.13, .1, .018, 28),
+      candle: new THREE.CylinderGeometry(.03, .03, .08, 12),
+      flame: new THREE.ConeGeometry(.018, .05, 8),
+      tent: new THREE.CylinderGeometry(.07, .07, .16, 3),
+    };
+    function mesh(geo, mat, x = 0, y = 0, z = 0, parent) {
+      const m = new THREE.Mesh(geo, mat);
+      m.position.set(x, y, z);
+      m.castShadow = m.receiveShadow = true;
+      if (parent) parent.add(m);
+      return m;
+    }
+    const rbox = (w, h, d, r = .03) => new RoundedBoxGeometry(w, h, d, 2, r);
+
+    // Chair facing +z in local space
+    function chair(parts) {
+      const g = new THREE.Group();
+      parts.seat.push(mesh(G.chairSeat, M.leather, 0, .46, 0, g));
+      parts.wood.push(mesh(G.chairBack, M.oak, 0, .72, -.21, g));
+      for (const [x, z] of [[-.19, -.19], [.19, -.19], [-.19, .19], [.19, .19]]) parts.wood.push(mesh(G.leg, M.oak, x, .22, z, g));
+      return g;
+    }
+
+    const pendants = [];
+    function pendant(x, z, y = 2.15) {
+      const g = new THREE.Group();
+      g.position.set(x, 3.8, z);
+      y -= 3.8;
+      pendants.push(g);
+      const cordLen = -y;
+      const cord = mesh(new THREE.CylinderGeometry(.006, .006, cordLen, 6), M.coal, 0, y + cordLen / 2, 0, g);
+      cord.castShadow = false;
+      const shade = mesh(new THREE.CylinderGeometry(.07, .24, .2, 28, 1, true), M.brass, 0, y, 0, g);
+      shade.material = M.brass; shade.castShadow = false;
+      const inner = mesh(new THREE.CircleGeometry(.235, 28), M.lamp, 0, y - .095, 0, g);
+      inner.rotation.x = Math.PI / 2; inner.castShadow = false;
+      mesh(new THREE.SphereGeometry(.05, 12, 8), M.bulb, 0, y - .07, 0, g).castShadow = false;
+      scene.add(g);
+    }
+    function warmLight(x, y, z, intensity = 5, color = 0xffc27a, distance = 7) {
+      const l = new THREE.PointLight(color, intensity, distance, 2);
+      l.position.set(x, y, z);
+      scene.add(l);
+      return l;
+    }
+    function zoneLabel(text, x, y, z) {
+      const d = document.createElement('div');
+      d.className = 'zlabel'; d.textContent = text;
+      const o = new CSS2DObject(d); o.position.set(x, y, z); scene.add(o);
+    }
+
+    // ---------- Room shell ----------
+    const W = 28, D = 18;
+    mesh(new THREE.BoxGeometry(W + .8, .5, D + .8), M.slab, 0, -.25, 0, scene);
+    const floor = mesh(new THREE.PlaneGeometry(W, D), M.floor, 0, .002, 0, scene);
+    floor.rotation.x = -Math.PI / 2; floor.castShadow = false;
+    const backStrip = mesh(new THREE.PlaneGeometry(W, 2.3), M.tile, 0, .004, -7.85, scene);
+    backStrip.rotation.x = -Math.PI / 2; backStrip.castShadow = false;
+
+    // Full-height back walls (north, west), cut-away front walls (south, east)
+    mesh(new THREE.BoxGeometry(W + .6, 3.6, .3), M.wall, 0, 1.8, -9.15, scene);
+    mesh(new THREE.BoxGeometry(.3, 3.6, D + .3), M.wall, -14.15, 1.8, 0, scene);
+    mesh(new THREE.BoxGeometry(.3, 1.2, D + .3), M.wall, 14.15, .6, 0, scene);
+    mesh(new THREE.BoxGeometry(.4, .06, D + .3), M.oak, 14.15, 1.23, 0, scene);
+    // Oak wainscoting and a picture rail on the tall walls
+    mesh(new THREE.BoxGeometry(W, 1.1, .06), M.oakDim, 0, .55, -8.98, scene);
+    mesh(new THREE.BoxGeometry(W, .05, .1), M.oak, 0, 1.12, -8.96, scene);
+    mesh(new THREE.BoxGeometry(.06, 1.1, D), M.oakDim, -13.98, .55, 0, scene);
+    mesh(new THREE.BoxGeometry(.1, .05, D), M.oak, -13.96, 1.12, 0, scene);
+    for (let x = -13; x < 14; x += 1.4) mesh(new THREE.BoxGeometry(.04, .9, .03), M.oak, x, .55, -8.94, scene).castShadow = false;
+    for (let z = -8; z < 9; z += 1.4) if (Math.abs(z) > 1.9) mesh(new THREE.BoxGeometry(.03, .9, .04), M.oak, -13.94, .55, z, scene).castShadow = false;
+    // Brass wall sconces
+    for (const [x, z, ry] of [[-13.9, -6.2, Math.PI / 2], [-13.9, 6.5, Math.PI / 2], [-1, -8.9, 0], [13, -8.9, 0]]) {
+      const sc = new THREE.Group(); sc.position.set(x, 2.3, z); sc.rotation.y = ry;
+      mesh(new THREE.CylinderGeometry(.05, .05, .12, 12), M.brass, 0, 0, .06, sc).rotation.x = Math.PI / 2;
+      mesh(new THREE.CylinderGeometry(.14, .09, .2, 20, 1, true), M.brass, 0, .1, .18, sc);
+      mesh(new THREE.SphereGeometry(.06, 12, 8), M.bulb, 0, .08, .18, sc).castShadow = false;
+      scene.add(sc);
+    }
+    // South wall with entrance gap and window stubs
+    for (const [x0, x1] of [[-14.3, -1.7], [1.7, 14.3]]) {
+      const w = x1 - x0, cx = (x0 + x1) / 2;
+      mesh(new THREE.BoxGeometry(w, .85, .3), M.wall, cx, .425, 9.15, scene);
+      mesh(new THREE.BoxGeometry(w, .06, .45), M.oak, cx, .88, 9.15, scene);
+      for (let x = x0 + 1.5; x < x1 - .5; x += 3) mesh(new THREE.BoxGeometry(.1, .55, .1), M.oakDim, x, 1.18, 9.15, scene);
+    }
+    // Entrance: door posts, mat, host stand, barrels
+    for (const x of [-1.75, 1.75]) mesh(new THREE.BoxGeometry(.16, 2.6, .36), M.oakDim, x, 1.3, 9.15, scene);
+    mesh(new THREE.BoxGeometry(3.3, .14, .4), M.oakDim, 0, 2.6, 9.15, scene);
+    const mat = mesh(new THREE.PlaneGeometry(2.6, 1), M.leatherDim, 0, .006, 8.4, scene);
+    mat.rotation.x = -Math.PI / 2; mat.castShadow = false;
+    mesh(rbox(.9, 1.1, .5), M.oak, 2.5, .55, 7.95, scene);
+    mesh(rbox(.96, .05, .56), M.oakDim, 2.5, 1.12, 7.95, scene);
+    zoneLabel('Entrance', 0, .05, 8.75);
+
+    // Oak barrels by the door
+    const barrelGeo = new THREE.LatheGeometry(
+      Array.from({ length: 11 }, (_, i) => { const t = i / 10; return new THREE.Vector2(.31 + Math.sin(t * Math.PI) * .07, t * .92); }), 32);
+    function barrel(x, z, y = 0, lying = false) {
+      const g = new THREE.Group();
+      mesh(barrelGeo, M.oak, 0, 0, 0, g);
+      mesh(new THREE.CircleGeometry(.31, 32), M.oakDim, 0, .92, 0, g).rotation.x = -Math.PI / 2;
+      for (const h of [.14, .78]) { const r = mesh(new THREE.TorusGeometry(.345, .018, 8, 40), M.brass, 0, h, 0, g); r.rotation.x = Math.PI / 2; }
+      const r2 = mesh(new THREE.TorusGeometry(.38, .018, 8, 40), M.brass, 0, .46, 0, g); r2.rotation.x = Math.PI / 2;
+      g.position.set(x, y, z);
+      if (lying) { g.rotation.z = Math.PI / 2; g.position.y = y + .38; }
+      scene.add(g);
+    }
+    barrel(-2.55, 8.35); barrel(-3.35, 8.35);
+    barrel(13.3, 8.2); barrel(12.5, 8.3);
+
+    // Plants
+    function plant(x, z, size = 1) {
+      mesh(new THREE.CylinderGeometry(.26 * size, .2 * size, .5 * size, 20), M.stone, x, .25 * size, z, scene);
+      mesh(new THREE.CylinderGeometry(.24 * size, .24 * size, .02, 20), M.soil, x, .5 * size, z, scene);
+      const f = new THREE.IcosahedronGeometry(.42 * size, 1);
+      mesh(f, M.foliage, x, .95 * size, z, scene);
+      mesh(f, M.foliage, x + .2 * size, 1.3 * size, z - .1, scene).scale.setScalar(.7);
+      mesh(f, M.foliage, x - .18 * size, 1.25 * size, z + .12, scene).scale.setScalar(.65);
+    }
+    plant(-13.4, 8.3, 1.1); plant(-13.4, -6.1, 1.1); plant(13.4, -4.4, 1); plant(-4.6, 8.4, .9);
+
+    // ---------- Fireplace (west wall) ----------
+    mesh(new THREE.BoxGeometry(1, 3.6, 3.4), M.stone, -13.55, 1.8, 0, scene);
+    mesh(new THREE.BoxGeometry(.06, 1.05, 1.8), M.coal, -13.03, .62, 0, scene);
+    mesh(new THREE.BoxGeometry(1.3, .14, 3.8), M.stone, -12.75, .07, 0, scene);
+    mesh(new THREE.BoxGeometry(.42, .16, 3.8), M.oak, -12.9, 1.45, 0, scene);
+    for (const [z, y, rot] of [[-.25, .24, .2], [.25, .24, -.15], [0, .38, .05]]) {
+      const log = mesh(new THREE.CylinderGeometry(.08, .09, 1, 10), M.oakDim, -12.92, y, z, scene);
+      log.rotation.x = Math.PI / 2; log.rotation.z = rot;
+    }
+    mesh(new THREE.BoxGeometry(.3, .05, 1.2), M.ember, -12.92, .17, 0, scene);
+    // Flames: soft teardrop shapes, additively blended so overlaps glow hotter
+    const flameGeo = (r, h) => new THREE.LatheGeometry(Array.from({ length: 14 }, (_, i) => {
+      const t = i / 13; return new THREE.Vector2(r * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.25)), .8) * (1 - t * .75) + (t === 1 ? 0 : .001), t * h);
+    }), 18);
+    const flameOuter = new THREE.MeshBasicMaterial({ color: C.ember, transparent: true, opacity: .7, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+    const flameInner = new THREE.MeshBasicMaterial({ color: C.emberHi, transparent: true, opacity: .85, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+    const flameCore = new THREE.MeshBasicMaterial({ color: 0xffd9a0, transparent: true, opacity: .55, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+    const flames = [];
+    [[0, .3, .7, flameOuter], [-.3, .24, .5, flameOuter], [.3, .26, .55, flameOuter], [.14, .2, .5, flameInner], [-.14, .2, .45, flameInner], [0, .14, .38, flameCore], [.36, .14, .3, flameInner], [-.36, .12, .28, flameInner]].forEach(([z, r, h, mat], i) => {
+      const f = new THREE.Mesh(flameGeo(r, h), mat);
+      f.renderOrder = 2;
+      f.position.set(-12.92, .26, z);
+      scene.add(f);
+      flames.push({ mesh: f, y: .26, z, h });
+    });
+    const fire = warmLight(-12.1, .9, 0, 20, 0xff7a2a, 12);
+    fire.castShadow = true;
+    fire.shadow.mapSize.set(512, 512);
+    fire.shadow.bias = -.002;
+    // Kids' drawings on the wall ("the best drawings go on our wall")
+    [[-4.6, 2.2], [-3.9, 1.9], [-5.3, 1.85], [4.6, 2.2], [3.9, 1.9], [5.3, 2.05]].forEach(([z, y]) => {
+      mesh(new THREE.BoxGeometry(.04, .5, .62), M.oakDim, -13.98, y, z, scene);
+      mesh(new THREE.BoxGeometry(.02, .42, .54), M.porcelain, -13.95, y, z, scene).castShadow = false;
+    });
+    zoneLabel('Fireside', -13, 2.55, 0);
+
+    // ---------- Open kitchen (north-west) ----------
+    mesh(rbox(10.4, 1.02, .7, .04), M.stone, -6.9, .51, -6.45, scene);
+    mesh(rbox(10.6, .06, .86, .02), M.oak, -6.9, 1.05, -6.45, scene);
+    for (let x = -11; x <= -3; x += 2.6) {
+      mesh(new THREE.CylinderGeometry(.012, .012, 1.0, 6), M.brass, x, 1.55, -6.6, scene);
+      mesh(rbox(1.6, .1, .32), M.steel, x, 2.06, -6.6, scene);
+      const glow = mesh(new THREE.PlaneGeometry(1.5, .26), M.lamp, x, 2.005, -6.6, scene);
+      glow.rotation.x = Math.PI / 2; glow.castShadow = false;
+    }
+    for (const [x, m] of [[-10.6, M.steak], [-8.4, M.steak], [-5.2, M.salmon]]) {
+      mesh(G.plate, M.porcelain, x, 1.09, -6.4, scene);
+      mesh(new THREE.CylinderGeometry(.08, .08, .03, 16), m, x, 1.11, -6.4, scene).scale.z = .7;
+    }
+    // Grill line
+    mesh(rbox(4.2, .9, .9), M.steel, -10, .45, -8.4, scene);
+    mesh(new THREE.BoxGeometry(3.8, .04, .72), M.ember, -10, .91, -8.4, scene);
+    for (let x = -11.8; x <= -8.2; x += .18) mesh(new THREE.BoxGeometry(.02, .02, .74), M.coal, x, .94, -8.4, scene).castShadow = false;
+    mesh(new THREE.BoxGeometry(4.6, .7, 1.2), M.steel, -10, 2.8, -8.45, scene);
+    mesh(rbox(3.6, .9, .7), M.steel, -5.4, .45, -8.5, scene);
+    for (const [x, r] of [[-6.4, .2], [-5.6, .16], [-4.7, .22]]) mesh(new THREE.CylinderGeometry(r, r, .28, 20), M.steel, x, 1.04, -8.5, scene);
+    const grill = warmLight(-10, 1.5, -7.7, 9, 0xff6a20, 7);
+    zoneLabel('Open kitchen', -7, 2.6, -8);
+
+    // ---------- Sushi bar (north-east) ----------
+    mesh(rbox(10.2, 1.0, .7, .04), M.oak, 7.4, .5, -6.45, scene);
+    mesh(rbox(10.4, .06, .9, .02), M.oak, 7.4, 1.03, -6.4, scene);
+    mesh(new THREE.BoxGeometry(9.2, .24, .36), M.glass, 7.4, 1.18, -6.62, scene).castShadow = false;
+    for (let x = 3.2; x < 11.7; x += .55) {
+      const fish = mesh(new THREE.BoxGeometry(.32, .05, .16), M.salmon, x, 1.09, -6.62, scene);
+      fish.rotation.y = .2;
+    }
+    mesh(rbox(9.6, .9, .6), M.oakDim, 7.4, .45, -8.55, scene);
+    for (let x = 4; x < 11; x += 1.6) mesh(rbox(.6, .04, .35, .01), M.porcelain, x, .92, -8.5, scene);
+    // Tap board on the back wall
+    mesh(new THREE.BoxGeometry(3.2, .5, .06), M.oakDim, 2.9, 1.7, -8.96, scene);
+    for (let i = 0; i < 6; i++) {
+      const x = 1.65 + i * .5;
+      mesh(new THREE.CylinderGeometry(.03, .03, .12, 10), M.brass, x, 1.62, -8.86, scene).rotation.x = Math.PI / 2;
+      mesh(new THREE.CylinderGeometry(.025, .02, .26, 10), M.oak, x, 1.82, -8.8, scene);
+    }
+    zoneLabel('Sushi bar', 7.4, 2.6, -8);
+
+    // ---------- Tables ----------
+    const tables = new Map();
+    const candleFlames = [];
+    const hitTargets = [];
+    const TOP = .78;
+
+    function placeSetting(g, x, z, parts) {
+      parts.plates.push(mesh(G.plate, M.porcelain, x, TOP + .01, z, g));
+    }
+
+    function buildTable(t) {
+      const g = new THREE.Group();
+      const parts = { top: [], wood: [], seat: [], plates: [] };
+      let ringR = 1.2, hasCandle = true;
+      const chairsAround = list => list.forEach(([x, z]) => {
+        const len = Math.hypot(x, z), fx = -x / len, fz = -z / len;
+        const c = chair(parts); c.position.set(x, 0, z); c.rotation.y = Math.atan2(fx, fz); g.add(c);
+        placeSetting(g, x + fx * .55, z + fz * .55, parts);
+      });
+      const chairsFacing = list => list.forEach(([x, z, fx, fz]) => {
+        const c = chair(parts); c.position.set(x, 0, z); c.rotation.y = Math.atan2(fx, fz); g.add(c);
+        placeSetting(g, x + fx * .52, z + fz * .52, parts);
+      });
+      const pedestal = (r = .07) => {
+        parts.wood.push(mesh(new THREE.CylinderGeometry(r, r * 1.2, .72, 12), M.oak, 0, .37, 0, g));
+        parts.wood.push(mesh(new THREE.CylinderGeometry(.3, .34, .04, 24), M.oak, 0, .02, 0, g));
+      };
+      const legs = (w, d) => [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) =>
+        parts.wood.push(mesh(new THREE.BoxGeometry(.06, .72, .06), M.oak, a * (w / 2 - .08), .36, b * (d / 2 - .08), g)));
+
+      switch (t.shape) {
+        case 'round':
+        case 'bigRound': {
+          const big = t.shape === 'bigRound';
+          const r = big ? 1.3 : t.seats <= 2 ? .45 : .62;
+          parts.top.push(mesh(new THREE.CylinderGeometry(r, r, .05, 48), M.oak, 0, TOP - .025, 0, g));
+          pedestal(big ? .14 : .07);
+          const cr = r + .42, off = t.seats === 2 ? Math.PI / 2 : Math.PI / 4;
+          chairsAround(Array.from({ length: t.seats }, (_, i) => {
+            const a = off + i / t.seats * Math.PI * 2; return [Math.cos(a) * cr, Math.sin(a) * cr];
+          }));
+          ringR = cr + .55;
+          if (big) {
+            const rug = mesh(new THREE.CircleGeometry(3.05, 64), M.leatherDim, 0, .005, 0, g);
+            rug.rotation.x = -Math.PI / 2; rug.castShadow = false;
+            ringR = 2.55;
+          }
+          break;
+        }
+        case 'square':
+        case 'square2': {
+          const w = t.shape === 'square' ? 1 : .78;
+          parts.top.push(mesh(rbox(w, .05, w, .02), M.oak, 0, TOP - .025, 0, g));
+          legs(w, w);
+          const d = w / 2 + .32;
+          if (t.shape === 'square') chairsFacing([[0, -d, 0, 1], [0, d, 0, -1], [-d, 0, 1, 0], [d, 0, -1, 0]]);
+          else chairsFacing([[-d, 0, 1, 0], [d, 0, -1, 0]]);
+          ringR = t.shape === 'square' ? 1.45 : 1.1;
+          break;
+        }
+        case 'long': {
+          const L = 2.8, Dp = 1.05;
+          parts.top.push(mesh(rbox(L, .05, Dp, .02), M.oak, 0, TOP - .025, 0, g));
+          legs(L, Dp);
+          const dz = Dp / 2 + .32, dx = L / 2 + .32;
+          chairsFacing([[-.9, -dz, 0, 1], [0, -dz, 0, 1], [.9, -dz, 0, 1], [-.9, dz, 0, -1], [0, dz, 0, -1], [.9, dz, 0, -1], [-dx, 0, 1, 0], [dx, 0, -1, 0]]);
+          ringR = 2.15;
+          break;
+        }
+        case 'booth': {
+          const L = t.seats > 6 ? 2.6 : 2.1;
+          t.x = 13.98 - L / 2;
+          parts.top.push(mesh(rbox(L, .05, 1, .02), M.oak, 0, TOP - .025, 0, g));
+          parts.wood.push(mesh(new THREE.BoxGeometry(.5, .72, .12), M.oak, -L / 2 + .45, .36, 0, g));
+          parts.wood.push(mesh(new THREE.BoxGeometry(.6, .04, .6), M.oak, -L / 2 + .45, .02, 0, g));
+          for (const side of [-1, 1]) {
+            parts.wood.push(mesh(new THREE.BoxGeometry(L, .34, .58), M.oakDim, 0, .17, side * .84, g));
+            parts.seat.push(mesh(rbox(L, .16, .58, .05), M.leather, 0, .42, side * .84, g));
+            parts.seat.push(mesh(rbox(L, .82, .18, .06), M.leather, 0, .82, side * 1.2, g));
+            const n = t.seats / 2;
+            for (let i = 0; i < n; i++) placeSetting(g, -L / 2 + (i + .5) * L / n, side * .3, parts);
+          }
+          ringR = 1.75;
+          break;
+        }
+        case 'stools': {
+          hasCandle = false;
+          for (const sx of [-.48, .48]) {
+            parts.seat.push(mesh(new THREE.CylinderGeometry(.2, .18, .08, 24), M.leather, sx, .78, 0, g));
+            parts.wood.push(mesh(new THREE.CylinderGeometry(.03, .03, .74, 10), M.brass, sx, .38, 0, g));
+            const ring = mesh(new THREE.TorusGeometry(.15, .014, 8, 28), M.brass, sx, .3, 0, g); ring.rotation.x = Math.PI / 2;
+            parts.wood.push(mesh(new THREE.CylinderGeometry(.2, .22, .03, 24), M.brass, sx, .015, 0, g));
+            parts.plates.push(mesh(G.plate, M.porcelain, sx, 1.07, -.92, g));
+          }
+          ringR = 1.0;
+          break;
+        }
+      }
+      g.position.set(t.x, 0, t.z);
+
+      if (hasCandle) {
+        mesh(G.candle, M.porcelain, 0, TOP + .04, 0, g);
+        const cf = mesh(G.flame, M.flame, 0, TOP + .105, 0, g);
+        cf.castShadow = false;
+        candleFlames.push(cf);
+      }
+      // Reserved tent card
+      const tent = mesh(G.tent, M.porcelain, t.shape === 'stools' ? 0 : .18, t.shape === 'stools' ? 1.1 : TOP + .05, t.shape === 'stools' ? -.92 : .12, g);
+      tent.rotation.z = Math.PI / 2;
+      tent.scale.set(1, 1, .9);
+
+      // Floor ring
+      const ringMat = new THREE.MeshBasicMaterial({ color: C.bone, transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
+      const ring = new THREE.Mesh(new THREE.RingGeometry(ringR - .06, ringR, 72), ringMat);
+      ring.rotation.x = -Math.PI / 2; ring.position.y = .012; ring.renderOrder = 1;
+      g.add(ring);
+
+      // Invisible hit volume for easy tapping
+      const hit = new THREE.Mesh(new THREE.CylinderGeometry(ringR * .9, ringR * .9, 1.4, 20),
+        new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false }));
+      hit.position.y = .7; hit.userData.id = t.id;
+      g.add(hit); hitTargets.push(hit);
+
+      // Label
+      const el = document.createElement('div');
+      el.className = 'tlabel';
+      el.innerHTML = `${t.id}<small>· ${t.seats}</small>`;
+      el.addEventListener('click', () => window.booking.select(state.selected === t.id ? null : t.id));
+      el.addEventListener('pointerenter', () => setHover(t.id));
+      el.addEventListener('pointerleave', () => setHover(null));
+      const label = new CSS2DObject(el);
+      label.position.set(0, t.shape === 'stools' ? 1.45 : 1.5, 0);
+      g.add(label);
+
+      scene.add(g);
+      tables.set(t.id, { t, g, parts, ring, ringMat, tent, el, ringR, status: 'free' });
+
+      // Pendant over each table
+      if (t.shape === 'booth') pendant(t.x, t.z, 2.0);
+      else if (t.shape !== 'stools') pendant(t.x, t.z, t.shape === 'bigRound' ? 2.3 : 2.1);
+    }
+    TABLES.forEach(buildTable);
+    [4.2, 7.4, 10.6].forEach(x => pendant(x, -6.4, 2.2));
+
+    // ---------- Lighting ----------
+    scene.add(new THREE.HemisphereLight(0xffe2c4, 0x2a1d14, .8));
+    const key = new THREE.DirectionalLight(0xffd7ae, 1.9);
+    key.position.set(-9, 20, 12);
+    key.castShadow = true;
+    key.shadow.mapSize.set(2048, 2048);
+    Object.assign(key.shadow.camera, { left: -18, right: 18, top: 14, bottom: -14, near: 2, far: 50 });
+    key.shadow.bias = -.0004;
+    key.shadow.normalBias = .03;
+    key.shadow.radius = 4;
+    scene.add(key);
+    const fill = new THREE.DirectionalLight(0x9fb2c8, .18);
+    fill.position.set(14, 10, -8);
+    scene.add(fill);
+    // Pendant pools
+    warmLight(0, 2.1, .9, 6);
+    warmLight(-6, 1.95, 3.7, 4.5);
+    warmLight(6, 1.95, 3.7, 4.5);
+    warmLight(0, 2.0, -2.6, 4.5, 0xffc27a, 8);
+    warmLight(7.4, 2.05, -6.1, 5);
+    warmLight(12.6, 1.9, 1.2, 4, 0xffc27a, 8);
+    warmLight(-8.5, 1.95, 7.5, 3);
+    warmLight(6.3, 1.95, 7.5, 3);
+
+    // ---------- Table states ----------
+    let hoverId = null;
+    function paint(id) {
+      const e = tables.get(id);
+      const st = state.status[id] || 'free';
+      const sel = state.selected === id;
+      const dim = st === 'nofit' || st === 'closed';
+      e.parts.top.forEach(m => m.material = sel ? M.oakSel : (st === 'free' ? M.oak : M.oakDim));
+      const woodOn = e.t.shape === 'stools' ? M.brass : M.oak;
+      e.parts.wood.forEach(m => m.material = dim ? M.oakDim : woodOn);
+      e.parts.seat.forEach(m => m.material = dim ? M.leatherDim : M.leather);
+      e.parts.plates.forEach(m => m.visible = !dim);
+      e.tent.visible = st === 'booked';
+      e.ringMat.color.set(sel ? C.ember : C.bone);
+      e.ringMat.opacity = sel ? .95 : st === 'free' ? (hoverId === id ? .55 : .2) : 0;
+      e.el.className = 'tlabel' + (sel ? ' is-selected' : '') + (st !== 'free' ? ` is-${st}` : '') + (hoverId === id && !sel ? ' is-hover' : '');
+      e.el.innerHTML = st === 'free' ? `${id}<small>· ${e.t.seats}</small>` : id;
+      e.el.setAttribute('aria-hidden', 'true');
+      e.el.title = st === 'free' ? `${id}, seats ${e.t.seats}` : '';
+    }
+    function setHover(id) {
+      if (id && state.status[id] !== 'free') id = null;
+      if (id === hoverId) return;
+      const prev = hoverId; hoverId = id;
+      if (prev) paint(prev);
+      if (id) paint(id);
+      mapEl.classList.toggle('hovering', !!id);
+    }
+
+    // Monday overlay
+    const closedNote = document.createElement('div');
+    closedNote.className = 'floating';
+    closedNote.innerHTML = "<b>We're closed on Mondays</b>Pick a day from Tuesday to Sunday and the room will light up.";
+
+    let lastSelected = null;
+    window.booking.subscribe(() => {
+      tables.forEach((_, id) => paint(id));
+      const closed = Object.values(state.status).every(v => v === 'closed');
+      if (statusEl.dataset.ready) {
+        statusEl.hidden = !closed;
+        statusEl.replaceChildren(...(closed ? [closedNote] : []));
+      }
+      if (state.selected && state.selected !== lastSelected) focusOn(tables.get(state.selected).g.position);
+      lastSelected = state.selected;
+    });
+
+    // ---------- Camera ----------
+    // The room is framed inside the free space between the overlay panels, using a view offset
+    // so the orbit centre sits in the middle of that space rather than the middle of the screen.
+    const HOME_TARGET = new THREE.Vector3(0, 0, .3);
+    const ROOM_CORNERS = [];
+    for (const x of [-14.6, 14.6]) for (const z of [-9.4, 9.4]) {
+      ROOM_CORNERS.push(new THREE.Vector3(x, -.5, z));
+      ROOM_CORNERS.push(new THREE.Vector3(x, x < 0 || z < 0 ? 3.6 : 1.3, z)); // back walls tall, front walls cut low
+    }
+    const isMobile = () => matchMedia('(max-width: 860px)').matches;
+    function freeRegion(live = false) {
+      const m = mapEl.getBoundingClientRect();
+      const rect = id => document.getElementById(id).getBoundingClientRect();
+      const visit = isMobile() ? document.querySelector('.visit-head').getBoundingClientRect() : rect('visit');
+      let left = 12, right = m.width - 12, top = visit.bottom - m.top + 8, bottom = m.height - 12;
+      if (isMobile()) {
+        bottom = (live ? rect('bottomStack').top : rect('bottomStack').bottom - rect('mapBar').height - 8 - Math.min(rect('tableCard').height, restingSheet())) - m.top - 6;
+      } else {
+        right = rect('tableCard').left - m.left - 12;
+        bottom = rect('mapBar').top - m.top - 6;
+      }
+      return { left, right, top, bottom, w: Math.max(100, right - left), h: Math.max(100, bottom - top) };
+    }
+    let viewOffset = { x: 0, y: 0 };
+    // Height of the mobile sheet with no table chosen (the camera frames against this)
+    let sheetRest = 0;
+    const restingSheet = () => sheetRest || (sheetRest = state.selected ? 200 : document.getElementById('tableCard').getBoundingClientRect().height);
+    function homeFrame() {
+      const W = mapEl.clientWidth, H = mapEl.clientHeight;
+      const r = freeRegion();
+      const a = r.w / r.h;
+      const polar = a >= 1.2 ? .74 : a >= .9 ? .55 : .42, az = a >= 1.2 ? .26 : a >= .9 ? .16 : .08;
+      const dir = new THREE.Vector3(Math.sin(polar) * Math.sin(az), Math.cos(polar), Math.sin(polar) * Math.cos(az));
+      const cam = camera.clone();
+      cam.clearViewOffset();
+      const bounds = d => {
+        cam.position.copy(dir).multiplyScalar(d).add(HOME_TARGET);
+        cam.lookAt(HOME_TARGET); cam.updateMatrixWorld();
+        const b = { x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9 };
+        for (const c of ROOM_CORNERS) {
+          const p = c.clone().project(cam);
+          b.x0 = Math.min(b.x0, p.x); b.x1 = Math.max(b.x1, p.x); b.y0 = Math.min(b.y0, p.y); b.y1 = Math.max(b.y1, p.y);
+        }
+        return b;
+      };
+      let lo = 8, hi = 200;
+      for (let i = 0; i < 26; i++) {
+        const mid = (lo + hi) / 2, b = bounds(mid);
+        const fits = (b.x1 - b.x0) / 2 * W <= r.w * .97 && (b.y1 - b.y0) / 2 * H <= r.h * .95;
+        fits ? hi = mid : lo = mid;
+      }
+      const b = bounds(hi);
+      const cx = ((b.x0 + b.x1) / 2 + 1) / 2 * W, cy = (1 - (b.y0 + b.y1) / 2) / 2 * H;
+      controls.maxDistance = Math.max(70, hi * 1.3);
+      return {
+        target: HOME_TARGET.clone(),
+        position: dir.clone().multiplyScalar(hi).add(HOME_TARGET),
+        offset: { x: (r.left + r.w / 2) - cx, y: (r.top + r.h / 2) - cy },
+      };
+    }
+    function applyViewOffset(o) {
+      viewOffset = o;
+      const W = mapEl.clientWidth, H = mapEl.clientHeight;
+      camera.setViewOffset(W, H, -o.x, -o.y, W, H);
+    }
+
+    let tween = null;
+    function animateTo(target, position, dur = 650, offset = null) {
+      if (reduceMotion) {
+        controls.target.copy(target); if (position) camera.position.copy(position);
+        if (offset) { applyViewOffset(offset); camera.updateProjectionMatrix(); }
+        controls.update(); return;
+      }
+      tween = { t0: performance.now(), dur, fromT: controls.target.clone(), toT: target.clone(), fromP: camera.position.clone(), toP: position ? position.clone() : null,
+        fromO: { ...viewOffset }, toO: offset };
+    }
+    function focusOn(p) {
+      if (isMobile()) {
+        // Bring the chosen table to the middle of whatever is still visible above the sheet
+        const r = freeRegion(true);
+        const target = new THREE.Vector3(p.x, 0, p.z);
+        const offset = camera.position.clone().sub(controls.target).multiplyScalar(.85);
+        animateTo(target, target.clone().add(offset), 700, { x: r.left + r.w / 2 - mapEl.clientWidth / 2, y: r.top + r.h / 2 - mapEl.clientHeight / 2 });
+        return;
+      }
+      const target = HOME_TARGET.clone().lerp(new THREE.Vector3(p.x, 0, p.z), .45);
+      const offset = camera.position.clone().sub(controls.target);
+      animateTo(target, target.clone().add(offset));
+    }
+    let userMoved = false;
+    controls.addEventListener('start', () => { userMoved = true; tween = null; });
+    document.getElementById('resetView').addEventListener('click', () => {
+      const f = homeFrame();
+      animateTo(f.target, f.position, 650, f.offset);
+      userMoved = false;
+    });
+
+    // Keep panning inside the room
+    const clampTarget = () => {
+      controls.target.x = THREE.MathUtils.clamp(controls.target.x, -12, 12);
+      controls.target.z = THREE.MathUtils.clamp(controls.target.z, -8, 8);
+      controls.target.y = 0;
+    };
+
+    // ---------- Picking ----------
+    const raycaster = new THREE.Raycaster();
+    const ndc = new THREE.Vector2();
+    function pick(e) {
+      const r = renderer.domElement.getBoundingClientRect();
+      ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      raycaster.setFromCamera(ndc, camera);
+      const hits = raycaster.intersectObjects(hitTargets, false).filter(h => state.status[h.object.userData.id] === 'free');
+      return hits.length ? hits[0].object.userData.id : null;
+    }
+    let down = null;
+    renderer.domElement.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });
+    renderer.domElement.addEventListener('pointerup', e => {
+      if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return;
+      down = null;
+      const id = pick(e);
+      if (id) window.booking.select(state.selected === id ? null : id);
+    });
+    renderer.domElement.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !e.buttons) setHover(pick(e)); });
+    renderer.domElement.addEventListener('pointerleave', () => setHover(null));
+
+    // ---------- Size ----------
+    let introDone = false;
+    function resize() {
+      const { clientWidth: w, clientHeight: h } = mapEl;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false);
+      labelRenderer.setSize(w, h);
+      camera.aspect = w / h;
+      const f = homeFrame();
+      applyViewOffset(f.offset);
+      camera.updateProjectionMatrix();
+      if (!introDone) {
+        // One intro sweep: start high and turned, then settle on the room
+        introDone = true;
+        controls.target.copy(f.target);
+        if (reduceMotion) { camera.position.copy(f.position); return; }
+        const sph = new THREE.Spherical().setFromVector3(f.position.clone().sub(f.target));
+        sph.radius *= 1.35; sph.theta += .7; sph.phi *= .55;
+        camera.position.copy(new THREE.Vector3().setFromSpherical(sph).add(f.target));
+        animateTo(f.target, f.position, 2200);
+      } else if (!userMoved && !tween) {
+        camera.position.copy(f.position); controls.target.copy(f.target);
+      }
+    }
+    new ResizeObserver(resize).observe(mapEl);
+    resize();
+    // Panel sizes settle once the web fonts load; re-frame then (opening panels later never moves the camera)
+    document.fonts?.ready.then(() => { if (!userMoved) { const f = homeFrame(); applyViewOffset(f.offset); camera.updateProjectionMatrix(); if (tween) { tween.toP = f.position; tween.toT = f.target; } else { camera.position.copy(f.position); } } });
+
+    // ---------- Ambient motion: fire, candles, coals, pendants, selected table ----------
+    const wobble = (t, seed) => Math.sin(t * 7.1 + seed) * .5 + Math.sin(t * 13.7 + seed * 2.3) * .3 + Math.sin(t * 3.3 + seed * .7) * .2;
+    function animateScene(t) {
+      flames.forEach((f, i) => {
+        const w = wobble(t, i * 1.7);
+        f.mesh.scale.set(1 + w * .1, 1 + w * .32, 1 + wobble(t, i + 4) * .1);
+        f.mesh.rotation.z = wobble(t * .8, i * 3.1) * .12;
+        f.mesh.position.y = f.y + f.h * .03 * w;
+        f.mesh.position.z = f.z + Math.sin(t * 5 + i) * .02;
+        f.mesh.rotation.y = t * (i % 2 ? 1.4 : -1.1);
+      });
+      fire.intensity = 20 * (1 + wobble(t * 1.3, 2) * .16);
+      fire.position.z = Math.sin(t * 4.3) * .08;
+      M.ember.emissiveIntensity = 2.4 + wobble(t * .6, 9) * .6;
+      grill.intensity = 9 * (1 + wobble(t * .9, 5) * .1);
+      candleFlames.forEach((c, i) => {
+        const w = wobble(t * 1.4, i * 2.9);
+        c.scale.set(1 - w * .1, 1 + w * .25, 1 - w * .1);
+      });
+      pendants.forEach((p, i) => {
+        p.rotation.z = Math.sin(t * .7 + i * 1.3) * .012;
+        p.rotation.x = Math.sin(t * .55 + i * .9) * .01;
+      });
+      if (state.selected) {
+        const e = tables.get(state.selected);
+        const pulse = (Math.sin(t * 3) + 1) / 2;
+        e.ringMat.opacity = .6 + pulse * .4;
+        e.ring.scale.setScalar(1 + pulse * .04);
+      }
+      tables.forEach((e, id) => { if (id !== state.selected && e.ring.scale.x !== 1) e.ring.scale.setScalar(1); });
+    }
+
+    // ---------- Loop ----------
+    const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    function tick(now) {
+      if (tween) {
+        const k = Math.min(1, (now - tween.t0) / tween.dur), e = easeInOut(k);
+        controls.target.lerpVectors(tween.fromT, tween.toT, e);
+        if (tween.toP) camera.position.lerpVectors(tween.fromP, tween.toP, e);
+        if (tween.toO) {
+          applyViewOffset({ x: tween.fromO.x + (tween.toO.x - tween.fromO.x) * e, y: tween.fromO.y + (tween.toO.y - tween.fromO.y) * e });
+          camera.updateProjectionMatrix();
+        }
+        if (k === 1) tween = null;
+      }
+      if (!reduceMotion) animateScene(now / 1000);
+      controls.update();
+      clampTarget();
+      renderer.render(scene, camera);
+      labelRenderer.render(scene, camera);
+    }
+    // Only run while the page is visible
+    document.addEventListener('visibilitychange', () => renderer.setAnimationLoop(document.hidden ? null : tick));
+    renderer.setAnimationLoop(tick);
+
+    window.__floorplan = { camera, controls }; // handy for debugging in devtools
+    renderer.compile(scene, camera);
+    statusEl.dataset.ready = '1';
+    statusEl.hidden = true;
+    tables.forEach((_, id) => paint(id));
+    if (Object.values(state.status).every(v => v === 'closed')) { statusEl.hidden = false; statusEl.replaceChildren(closedNote); }
+  </script>
+</body>
+</html>

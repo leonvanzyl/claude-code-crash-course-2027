@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oak &amp; Barrel — Steaks, Sushi &amp; Craft Beer</title>
+  <meta name="description" content="Oak & Barrel is a cozy, family-friendly restaurant at 1 Barrel Lane, Riverside, serving steaks, sushi and our own craft beers. Open Tuesday to Sunday, 12:00–22:00.">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%230A0A0A'/%3E%3Ccircle cx='20' cy='20' r='12' fill='none' stroke='%23F47B20' stroke-width='3'/%3E%3C/svg%3E">
+
+  <style>
+    /* Tokens: see docs/DESIGN.md */
+    :root {
+      --coal: #0A0A0A;
+      --char: #1A1A1A;
+      --slate: #151515;
+      --line: rgba(255, 255, 255, .08);
+      --bone: #F4F1EC;
+      --ash: #A29D96;
+      --ember: #F47B20;
+      --ember-hi: #FF9443;
+      --paper: #FFFFFF;
+      --ink: #151515;
+
+      --display: "Playfair Display", Georgia, "Times New Roman", serif;
+      --text: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+      --t-display: clamp(46px, 6.4vw, 88px);
+      --t-h2: clamp(36px, 4.6vw, 56px);
+      --t-h3: 24px;
+      --t-lead: 19px;
+      --t-body: 17px;
+      --t-small: 14px;
+
+      --max: 1200px;
+      --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0; overflow-x: clip;
+      background: var(--coal); color: var(--bone);
+      font: 400 var(--t-body)/1.6 var(--text);
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; }
+    h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; line-height: 1.08; letter-spacing: -.01em; margin: 0; }
+    p { margin: 0; }
+    :focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; border-radius: 6px; }
+
+    .wrap { width: min(var(--max), 100% - 48px); margin-inline: auto; }
+    .section { padding: 112px 0; }
+    .textured { position: relative; background-color: var(--char); isolation: isolate; }
+    .textured::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background-image: var(--noise); opacity: .07;
+    }
+
+    /* Section head: heading left, sentence right */
+    .head { display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px 48px; align-items: end; margin-bottom: 64px; }
+    .head h2 { font-size: var(--t-h2); max-width: 12em; }
+    .head p { color: var(--ash); max-width: 30em; justify-self: end; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: 14px; min-height: 52px;
+      padding: 6px 6px 6px 22px; border-radius: 999px;
+      font: 600 16px/1 var(--text); text-decoration: none; cursor: pointer; border: 0;
+      transition: background .2s ease, border-color .2s ease;
+    }
+    .btn-primary { background: var(--ember); color: var(--ink); }
+    .btn-primary:hover { background: var(--ember-hi); }
+    .btn-dot {
+      width: 40px; height: 40px; border-radius: 50%; flex: none;
+      display: grid; place-items: center; background: var(--coal); color: var(--bone);
+    }
+    .btn-dot svg { width: 18px; height: 18px; transition: transform .2s ease; }
+    .btn:hover .btn-dot svg { transform: translate(2px, -2px); }
+    .btn-sm { min-height: 44px; padding: 6px 6px 6px 18px; font-size: 15px; gap: 12px; }
+    .btn-sm .btn-dot { width: 32px; height: 32px; }
+    .btn-sm .btn-dot svg { width: 15px; height: 15px; }
+    .btn-ghost { padding: 6px 22px; color: var(--bone); border: 1px solid rgba(255,255,255,.22); background: transparent; }
+    .btn-ghost:hover { border-color: var(--bone); }
+
+    /* ---------- Plate ---------- */
+    .plate {
+      position: relative; aspect-ratio: 1; border-radius: 50%;
+      background: radial-gradient(circle at 36% 28%, #2c2c2c 0%, #191919 42%, #0c0c0c 100%);
+      box-shadow: 0 44px 80px -26px #000, 0 0 0 1px rgba(255,255,255,.04), inset 0 1px 0 rgba(255,255,255,.1), inset 0 -20px 40px rgba(0,0,0,.6);
+    }
+    .plate::before { /* inner well */
+      content: ""; position: absolute; inset: 14%; border-radius: 50%;
+      background: radial-gradient(circle at 42% 36%, #1e1e1e, #111 72%);
+      box-shadow: inset 0 10px 24px rgba(0,0,0,.65), 0 1px 0 rgba(255,255,255,.06);
+    }
+    .plate .food {
+      position: absolute; left: 50%; top: 50%; width: 70%; height: auto; aspect-ratio: 6 / 5;
+      transform: translate(-50%, -50%) rotate(var(--r, 0deg));
+      filter: drop-shadow(0 16px 18px rgba(0,0,0,.6));
+    }
+    .speck {
+      position: absolute; width: 5px; height: 2.4px; border-radius: 50%;
+      background: #f3eee4; opacity: .85; z-index: 1;
+    }
+
+    /* ---------- Nav ---------- */
+    .nav { position: fixed; inset: 0 0 auto; z-index: 50; padding: 18px 0; transition: background .3s ease, padding .3s ease; }
+    .nav.scrolled { background: rgba(10,10,10,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .wordmark { font: 500 24px/1 var(--display); text-decoration: none; color: var(--bone); position: relative; z-index: 2; }
+    .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a:not(.btn) { color: rgba(244,241,236,.78); text-decoration: none; font-size: 16px; transition: color .2s; }
+    .nav-links a:not(.btn):hover { color: var(--bone); }
+    .nav-links li:last-child { margin-left: 8px; }
+    .nav-toggle { display: none; position: relative; z-index: 2; background: none; border: 0; color: var(--bone); padding: 8px; cursor: pointer; }
+    .nav-toggle svg { width: 28px; height: 28px; }
+
+    /* ---------- Hero ---------- */
+    .hero { min-height: 100svh; display: flex; align-items: center; overflow: hidden; padding: 128px 0 96px; }
+    .hero-inner { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: center; }
+    @media (min-width: 961px) { .hero h1 .line { white-space: nowrap; } }
+    .hero-copy { position: relative; z-index: 2; }
+    .hero h1 { font-size: var(--t-display); line-height: 1.02; }
+    .hero h1 .line { display: block; }
+    .hero h1 .accent { color: var(--ember); }
+    .hero .lead { font-size: var(--t-lead); color: rgba(244,241,236,.78); max-width: 27em; margin: 28px 0 36px; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .hero-hours { margin-top: 28px; font-size: var(--t-small); color: var(--ash); }
+    .doodle { position: absolute; top: -18px; right: -70px; width: 210px; color: rgba(244,241,236,.8); pointer-events: none; }
+
+    .hero-art { position: relative; justify-self: end; width: min(620px, 52vw); margin-right: -40px; }
+    .hero-art .plate .food { --r: -10deg; width: 72%; }
+    .hero-panel {
+      position: absolute; left: -48px; bottom: -64px; z-index: 3; width: 330px;
+      background: rgba(21,21,21,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--line); border-radius: 18px; padding: 10px 24px;
+      list-style: none; margin: 0;
+    }
+    .hero-panel li { display: grid; grid-template-columns: 24px 1fr; gap: 14px; padding: 14px 0; }
+    .hero-panel li + li { border-top: 1px solid var(--line); }
+    .hero-panel svg { width: 22px; height: 22px; margin-top: 3px; }
+    .hero-panel b { display: block; font: 400 19px/1.25 var(--display); }
+    .hero-panel span { font-size: var(--t-small); color: var(--ash); line-height: 1.45; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero h1 .line { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+      .hero h1 .line:nth-child(2) { animation-delay: .08s; }
+      .hero h1 .line:nth-child(3) { animation-delay: .16s; }
+      .hero .lead, .hero-actions, .hero-hours { animation: fade .8s ease .3s both; }
+      .hero-art .plate { animation: turn 1s cubic-bezier(.2,.7,.2,1) .1s both; }
+      .hero-panel { animation: rise .8s cubic-bezier(.2,.7,.2,1) .5s both; }
+      .doodle path { stroke-dasharray: 600; animation: draw 1.4s ease .6s both; }
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes turn { from { opacity: 0; transform: rotate(-8deg) scale(.96); } to { opacity: 1; transform: none; } }
+    @keyframes draw { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
+
+    /* ---------- Promo film ---------- */
+    .film {
+      position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+      background: var(--slate); border: 1px solid var(--line); border-radius: 20px;
+    }
+    .film-video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .film-play {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      background: transparent; border: 0; padding: 0; cursor: pointer; color: var(--bone);
+    }
+    .film-play:focus-visible { outline-offset: -6px; border-radius: 20px; }
+    .film-play[hidden] { display: none; }
+    .film-play .btn-dot { width: 76px; height: 76px; border: 1px solid rgba(255,255,255,.22); transition: border-color .2s ease; }
+    .film-play .btn-dot svg { width: 28px; height: 28px; margin-left: 4px; }
+    .film-play:hover .btn-dot { border-color: var(--bone); }
+
+    /* ---------- Dish cards ---------- */
+    .dishes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .dish {
+      position: relative; margin-top: 130px; padding: 168px 26px 24px;
+      background: var(--slate); border: 1px solid var(--line); border-radius: 18px;
+      display: flex; flex-direction: column; text-align: center;
+    }
+    .dish .plate { position: absolute; width: 76%; left: 12%; top: -130px; }
+    .dish h3 { font-size: var(--t-h3); }
+    .dish p { font-size: var(--t-small); color: var(--ash); margin: 8px auto 24px; max-width: 24em; flex: 1; }
+    .dish-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 18px; border-top: 1px solid var(--line); }
+    .price-lg { font: 400 26px/1 var(--display); }
+
+    /* ---------- Tags ---------- */
+    .tag {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 3px;
+      font: 600 11px/1.5 var(--text); letter-spacing: .02em;
+      color: var(--ash); border: 1px solid rgba(255,255,255,.16);
+    }
+    .tag.hot { color: #F7A26A; border-color: rgba(244,123,32,.4); }
+
+    /* ---------- Menu ---------- */
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .tab {
+      min-height: 44px; padding: 0 20px; border-radius: 999px; cursor: pointer;
+      font: 600 15px/1 var(--text); color: var(--ash);
+      background: transparent; border: 1px solid rgba(255,255,255,.16);
+      transition: color .2s, border-color .2s, background .2s;
+    }
+    .tab:hover { color: var(--bone); border-color: rgba(255,255,255,.4); }
+    .tab[aria-selected="true"] { background: var(--bone); color: var(--ink); border-color: var(--bone); }
+    .menu-card { background: var(--slate); border: 1px solid var(--line); border-radius: 20px; padding: 48px 56px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    @media (prefers-reduced-motion: no-preference) { .panel.active { animation: fade .25s ease both; } }
+    .panel-intro { color: var(--ash); font-style: italic; margin-bottom: 32px; }
+    .items { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 64px; }
+    .item-top { display: flex; align-items: baseline; gap: 10px; }
+    .item h4 { font-size: 20px; }
+    .item .dots { flex: 1; min-width: 16px; border-bottom: 1px dotted rgba(255,255,255,.22); transform: translateY(-5px); }
+    .item .price { font: 400 19px/1 var(--display); white-space: nowrap; }
+    .item p { font-size: 15px; color: var(--ash); margin-top: 4px; max-width: 34em; }
+    .menu-sub { display: flex; align-items: center; gap: 18px; font-size: var(--t-h3); margin: 48px 0 26px; }
+    .menu-sub::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .panel > .menu-sub:first-of-type { margin-top: 0; }
+    .sauces p { color: var(--ash); font-size: 15px; margin-bottom: 14px; }
+    .sauces ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+    .sauces li { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.03); font-size: 15px; }
+    .menu-note { margin-top: 22px; font-size: var(--t-small); color: var(--ash); display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+    .menu-note .tag { margin: 0 6px 0 0; vertical-align: 1px; }
+
+    /* ---------- Taproom ---------- */
+    .tap-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: start; }
+    .tap-card { background: var(--slate); border: 1px solid var(--line); border-radius: 20px; padding: 18px 32px; }
+    .tap-list { list-style: none; margin: 0; padding: 0; }
+    .tap-list li { display: grid; grid-template-columns: 22px 1fr auto auto; gap: 18px; align-items: center; padding: 18px 0; }
+    .tap-list li + li { border-top: 1px solid var(--line); }
+    .glass { width: 16px; height: 26px; border-radius: 2px 2px 5px 5px; background: linear-gradient(180deg, #f6f1e4 0 20%, var(--c) 20%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); justify-self: center; }
+    .tap-list b { display: block; font: 400 20px/1.2 var(--display); }
+    .tap-list span { font-size: var(--t-small); color: var(--ash); }
+    .tap-list .abv { font-size: var(--t-small); color: var(--ash); white-space: nowrap; }
+    .tap-list .price { font: 400 19px/1 var(--display); min-width: 2.2em; text-align: right; }
+    .tap-side { display: grid; gap: 24px; }
+    .flight { background: var(--slate); border: 1px solid var(--line); border-radius: 20px; padding: 28px 30px; display: flex; gap: 24px; align-items: center; }
+    .flight-glasses { display: flex; gap: 6px; align-items: flex-end; flex: none; }
+    .flight-glasses i { display: block; width: 18px; border-radius: 3px 3px 6px 6px; background: linear-gradient(180deg, #f6f1e4 0 18%, var(--c) 18%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
+    .flight h3 { font-size: var(--t-h3); }
+    .flight p { color: var(--ash); font-size: 15px; margin-top: 4px; }
+    .pairings { background: var(--slate); border: 1px solid var(--line); border-radius: 20px; padding: 26px 30px; }
+    .pairings h3 { font-size: 20px; margin-bottom: 6px; }
+    .pairings ul { list-style: none; padding: 0; margin: 0; }
+    .pairings li { padding: 14px 0; font-size: 15px; color: var(--ash); }
+    .pairings li + li { border-top: 1px solid var(--line); }
+    .pairings li b { display: block; font: 400 18px/1.3 var(--display); color: var(--bone); margin-bottom: 2px; }
+
+    /* ---------- Families ---------- */
+    .family-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 24px; }
+    .kids-card { background: var(--slate); border: 1px solid var(--line); border-radius: 20px; padding: 34px 34px 30px; }
+    .kids-card h3 { font-size: 28px; }
+    .kids-card > p { color: var(--ash); margin: 6px 0 22px; font-size: 15px; }
+    .kids-list { list-style: none; padding: 0; margin: 0; }
+    .kids-list li { display: flex; align-items: baseline; gap: 10px; padding: 11px 0; }
+    .kids-list li + li { border-top: 1px solid var(--line); }
+    .kids-list .dots { flex: 1; }
+    .kids-list .price { font: 400 18px/1 var(--display); }
+    .perks { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .perk { background: var(--slate); border: 1px solid var(--line); border-radius: 20px; padding: 28px 28px 30px; }
+    .perk svg { width: 26px; height: 26px; margin-bottom: 22px; color: var(--bone); }
+    .perk h3 { font-size: 21px; margin-bottom: 8px; }
+    .perk p { font-size: 15px; color: var(--ash); }
+
+    /* ---------- Reviews ---------- */
+    .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .quote { margin: 0; background: var(--slate); border: 1px solid var(--line); border-radius: 16px; padding: 26px 28px 30px; }
+    .who { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .avatar { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--char); border: 1px solid var(--line); font: 500 16px/1 var(--display); flex: none; }
+    .who b { display: block; font-weight: 600; font-size: 15px; line-height: 1.3; }
+    .who span { font-size: 13px; color: var(--ash); }
+    .quote blockquote { margin: 0; font-size: 16px; line-height: 1.65; color: rgba(244,241,236,.9); }
+
+    /* ---------- Booking ---------- */
+    .booking { display: grid; grid-template-columns: 1fr minmax(360px, 460px); gap: 24px; border-radius: 24px; overflow: hidden; padding: 24px; }
+    .booking-info { position: relative; padding: 32px 24px 240px 24px; }
+    .booking-info h2 { font-size: var(--t-h2); max-width: 9em; }
+    .booking-info > p { color: var(--ash); margin-top: 16px; max-width: 28em; }
+    .facts { list-style: none; padding: 0; margin: 34px 0 0; display: grid; gap: 0; max-width: 420px; position: relative; z-index: 2; }
+    .facts li { display: grid; grid-template-columns: 24px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); }
+    .facts svg { width: 22px; height: 22px; margin-top: 2px; }
+    .facts b { display: block; font: 400 19px/1.3 var(--display); margin-bottom: 2px; }
+    .facts span, .facts a { color: var(--ash); font-size: 15px; }
+    .facts a { text-decoration-color: rgba(162,157,150,.5); text-underline-offset: 3px; }
+    .facts a:hover { color: var(--bone); }
+    .hours-row { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0 24px; color: var(--ash); font-size: 15px; }
+    .open-now { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--ember); }
+    .open-now::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+    .open-now.closed { background: transparent; color: var(--ash); border: 1px solid rgba(255,255,255,.2); }
+    .open-now.closed::before { background: var(--ash); }
+    .booking-plate { position: absolute; width: 440px; left: -90px; bottom: -230px; }
+    .booking-plate .food { --r: 12deg; width: 66%; }
+
+    .form-card { background: var(--paper); color: var(--ink); border-radius: 16px; padding: 30px 28px 28px; align-self: start; }
+    .form-card h3 { font-size: 28px; }
+    .form-card form > p { color: #615c55; font-size: 15px; margin: 6px 0 22px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: grid; gap: 6px; align-content: start; }
+    .field.full { grid-column: 1 / -1; }
+    .field > label, .field-label { font-size: var(--t-small); font-weight: 600; color: #3a3631; }
+    .field input, .field select, .field textarea {
+      width: 100%; min-height: 48px; padding: 11px 14px; border-radius: 10px;
+      font: 400 16px/1.4 var(--text); color: var(--ink); background: #fff;
+      border: 1px solid #DEDAD4; transition: border-color .2s, box-shadow .2s;
+    }
+    .field textarea { min-height: 88px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--ember); box-shadow: 0 0 0 2px var(--ember); }
+    .field .invalid { border-color: #C2410C; }
+    .date-hint { font-size: 13px; color: #B23B0A; }
+    .date-hint[hidden] { display: none; }
+    .checks { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { position: relative; }
+    .chip input { position: absolute; opacity: 0; pointer-events: none; }
+    .chip span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #DEDAD4; font-size: 14px; cursor: pointer; user-select: none; transition: background .2s, color .2s, border-color .2s; }
+    .chip input:checked + span { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .chip input:focus-visible + span { outline: 2px solid var(--ember); outline-offset: 2px; }
+    .form-card .btn-primary { width: 100%; justify-content: space-between; margin-top: 22px; }
+    .form-success { display: none; padding: 24px 4px 8px; }
+    .form-success.show { display: block; }
+    .form-success h3 { margin-bottom: 10px; }
+    .form-success p { color: #615c55; }
+
+    /* ---------- Footer ---------- */
+    footer { border-top: 1px solid var(--line); padding: 64px 0 32px; color: var(--ash); font-size: 15px; }
+    .foot-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.2fr; gap: 40px; }
+    footer .wordmark { display: inline-block; margin-bottom: 14px; }
+    footer h4 { font: 400 18px/1.2 var(--display); color: var(--bone); margin-bottom: 14px; }
+    footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    footer a { text-decoration: none; transition: color .2s; }
+    footer a:hover { color: var(--bone); }
+    .newsletter { display: flex; gap: 8px; margin-top: 12px; }
+    .newsletter input { flex: 1; min-width: 0; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: transparent; color: var(--bone); font: 400 15px var(--text); }
+    .newsletter input::placeholder { color: #77726c; }
+    .newsletter input:focus { outline: none; border-color: var(--ember); }
+    .newsletter .btn { min-height: 44px; padding: 0 18px; }
+    .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1100px) {
+      .hero-panel { left: -60px; }
+      .doodle { display: none; }
+    }
+    @media (max-width: 960px) {
+      .hero { min-height: 0; padding: 120px 0 72px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+      .hero-art { justify-self: center; width: min(560px, 92%); margin: 0; }
+      .hero-panel { position: relative; left: auto; bottom: auto; width: auto; margin: -56px 8% 0; }
+      .tap-grid, .family-grid { grid-template-columns: 1fr; }
+      .booking { grid-template-columns: 1fr; }
+      .booking-info { padding: 20px 8px 8px; }
+      .booking-plate { display: none; }
+      .foot-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 860px) {
+      .section { padding: 72px 0; }
+      .head { grid-template-columns: 1fr; margin-bottom: 40px; }
+      .head p { justify-self: start; }
+      .nav-toggle { display: block; }
+      .nav-links {
+        position: fixed; inset: 0 0 auto; padding: 88px max(16px, (100% - var(--max)) / 2) 28px;
+        flex-direction: column; align-items: flex-start; gap: 6px;
+        background: var(--coal); border-bottom: 1px solid var(--line);
+        transform: translateY(-100%); visibility: hidden;
+        transition: transform .35s ease, visibility 0s linear .35s;
+      }
+      .nav-links.open { transform: none; visibility: visible; transition: transform .35s ease; }
+      .nav-links li { width: 100%; }
+      .nav-links a:not(.btn) { display: block; padding: 10px 0; font: 400 26px/1.2 var(--display); color: var(--bone); }
+      .nav-links li:last-child { margin: 16px 0 0; }
+      .dishes, .quotes { grid-template-columns: 1fr; }
+      .dishes { gap: 8px; max-width: 460px; margin-inline: auto; }
+      .items { grid-template-columns: 1fr; }
+      .menu-card { padding: 32px 24px; }
+    }
+    @media (max-width: 560px) {
+      :root { --t-body: 16px; }
+      .wrap { width: calc(100% - 32px); }
+      .hero-panel { margin: -40px 0 0; padding: 6px 20px; }
+      .perks, .form-grid, .foot-grid { grid-template-columns: 1fr; }
+      .tap-card { padding: 8px 20px; }
+      .tap-list li { grid-template-columns: 18px 1fr auto; gap: 14px; }
+      .tap-list .abv { display: none; }
+      .flight, .pairings, .kids-card, .perk { padding: 24px 22px; }
+      .flight { flex-direction: column; align-items: flex-start; }
+      .booking { padding: 12px; border-radius: 20px; }
+      .form-card { padding: 24px 18px; }
+      .item h4 { font-size: 18px; }
+      .film { border-radius: 16px; }
+      .film-play .btn-dot { width: 60px; height: 60px; }
+      .film-play .btn-dot svg { width: 22px; height: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Illustrations (until real photography exists — see docs/DESIGN.md › Plate) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="steakG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5482a"/><stop offset="1" stop-color="#5e2414"/></linearGradient>
+      <linearGradient id="beerG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b649"/><stop offset="1" stop-color="#c2701d"/></linearGradient>
+      <linearGradient id="salmonG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f59a6c"/><stop offset="1" stop-color="#e8744a"/></linearGradient>
+
+      <symbol id="art-steak" viewBox="0 0 120 100">
+        <path d="M14 52C9 27 40 11 68 16c28 5 44 25 36 47-8 22-42 30-63 22C26 79 17 66 14 52z" fill="#e9cfae"/>
+        <path d="M20 52c-3-20 22-32 46-29 24 4 36 19 30 37-6 17-34 23-52 17-13-4-22-13-24-25z" fill="url(#steakG)"/>
+        <g stroke="#2a0f07" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M34 40l24-12"/><path d="M36 58l36-17"/><path d="M48 72l36-17"/></g>
+        <path d="M60 22c2 12 3 26 3 40M50 62c10-1 20-3 30-6" stroke="#ecd3b4" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <g fill="#6f8160"><ellipse cx="96" cy="22" rx="3" ry="7" transform="rotate(35 96 22)"/><ellipse cx="104" cy="28" rx="3" ry="7" transform="rotate(75 104 28)"/><ellipse cx="91" cy="30" rx="3" ry="7" transform="rotate(-15 91 30)"/></g>
+        <path d="M86 40C92 30 100 24 110 20" stroke="#55663f" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </symbol>
+
+      <symbol id="art-sushi" viewBox="0 0 120 100">
+        <path d="M20 64c0-15 18-19 40-19s40 4 40 19c0 13-18 17-40 17S20 77 20 64z" fill="#fffaf0" stroke="#e6dccb" stroke-width="2"/>
+        <g fill="#efe5d2"><ellipse cx="32" cy="70" rx="3" ry="1.8"/><ellipse cx="44" cy="76" rx="3" ry="1.8"/><ellipse cx="76" cy="76" rx="3" ry="1.8"/><ellipse cx="88" cy="70" rx="3" ry="1.8"/><ellipse cx="60" cy="78" rx="3" ry="1.8"/></g>
+        <path d="M12 54C14 36 44 30 66 31c24 1 42 8 42 20-2 10-22 10-46 10S14 64 12 54z" fill="url(#salmonG)"/>
+        <g stroke="#fff3ea" stroke-width="3" stroke-linecap="round" opacity=".75" fill="none"><path d="M28 38c4 6 4 14 0 20"/><path d="M46 34c5 7 5 17 0 25"/><path d="M66 33c5 7 5 18 0 26"/><path d="M86 36c4 6 4 15 0 21"/></g>
+        <rect x="53" y="28" width="15" height="52" rx="3" fill="#24312a"/>
+        <rect x="55" y="30" width="3" height="48" rx="1.5" fill="#3a4a3f"/>
+      </symbol>
+
+      <symbol id="art-beer" viewBox="0 0 120 100">
+        <path d="M34 24h48l-6 66c-.4 4-3 6-7 6H47c-4 0-6.6-2-7-6z" fill="url(#beerG)"/>
+        <path d="M34 24h48l-6 66c-.4 4-3 6-7 6H47c-4 0-6.6-2-7-6z" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.5"/>
+        <g fill="#fff8e6"><circle cx="40" cy="22" r="9"/><circle cx="52" cy="17" r="10"/><circle cx="66" cy="18" r="10"/><circle cx="78" cy="22" r="9"/><circle cx="58" cy="26" r="9"/><circle cx="74" cy="28" r="6"/><circle cx="44" cy="28" r="6"/></g>
+        <path d="M42 36l4 50" stroke="#fff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/>
+        <g fill="#fff4d6" opacity=".8"><circle cx="62" cy="50" r="2"/><circle cx="68" cy="64" r="1.6"/><circle cx="58" cy="72" r="2.2"/><circle cx="66" cy="82" r="1.4"/></g>
+        <path d="M82 38h8c6 0 8 4 8 10v14c0 6-3 10-9 10h-10" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+      </symbol>
+
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a href="#top" class="wordmark">Oak &amp; Barrel</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#taps">On tap</a></li>
+        <li><a href="#family">Families</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="book.html" class="btn btn-primary btn-sm">Book a table<span class="btn-dot"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero textured">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <h1>
+            <span class="line">Steak, sushi</span>
+            <span class="line">and a cold pint</span>
+            <span class="line accent">by the fire.</span>
+          </h1>
+          <p class="lead">A family kitchen and taproom on Barrel Lane, Riverside. Steaks from the grill, sushi rolled to order, and six beers of our own.</p>
+          <div class="hero-actions">
+            <a href="book.html" class="btn btn-primary">Book a table<span class="btn-dot"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+            <a href="#menu" class="btn btn-ghost">See the menu</a>
+          </div>
+          <p class="hero-hours">Open Tuesday to Sunday, 12:00–22:00. Closed Mondays.</p>
+          <svg class="doodle" viewBox="0 0 230 110" fill="none" aria-hidden="true">
+            <path d="M4 70C40 40 80 30 104 46c18 12 6 34-10 26-16-8 0-36 30-38 38-3 70 20 92 52" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M200 70l16 16 4-22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="hero-art">
+          <div class="plate" data-specks="34" aria-hidden="true">
+            <svg class="food"><use href="#art-steak"/></svg>
+          </div>
+          <ul class="hero-panel">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.5 1 2.5 2 3 0-3 0-5.5 1-8.5z"/></svg>
+              <div><b>The grill</b><span>10 oz sirloin to a 32 oz tomahawk, carved at the table</span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="9" rx="8" ry="3.5"/><path d="M4 9v6c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5V9"/><ellipse cx="12" cy="9" rx="3" ry="1.3"/></svg>
+              <div><b>The sushi bar</b><span>Rolls, nigiri and sashimi, with vegan rolls too</span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1.8 2 5.2 2 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>
+              <div><b>Kids menu</b><span>Five dishes for ages 12 and under, from $7</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROMO FILM ============ -->
+    <section class="section" id="film">
+      <div class="wrap">
+        <div class="head">
+          <h2>Fifteen seconds at Oak &amp; Barrel</h2>
+          <p>The grill, the sushi bar and the taps, then a table by the fire. Press play; there's no sound.</p>
+        </div>
+        <div class="film">
+          <video class="film-video" id="promo" src="media/oak-and-barrel-promo.mp4" poster="media/oak-and-barrel-promo-poster.jpg"
+            preload="none" playsinline muted
+            aria-label="A 15-second film: a wood fire, a steak being sliced, sushi rolls, a beer poured from the tap, then our opening hours and address."></video>
+          <button class="film-play" id="promoPlay" type="button" aria-label="Play the 15-second film">
+            <span class="btn-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SIGNATURES ============ -->
+    <section class="section" id="signatures">
+      <div class="wrap">
+        <div class="head">
+          <h2>One plate from each corner of the kitchen</h2>
+          <p>The grill, the sushi bar and the taps. Every steak comes with one side and one sauce of your choice.</p>
+        </div>
+        <div class="dishes">
+          <article class="dish">
+            <div class="plate" aria-hidden="true"><svg class="food" style="--r:-8deg"><use href="#art-steak"/></svg></div>
+            <h3>14 oz Ribeye</h3>
+            <p>Well marbled and full of flavour; served with one side and one sauce.</p>
+            <div class="dish-foot"><span class="price-lg">$48</span><span class="tag" title="Gluten-free">GF</span></div>
+          </article>
+          <article class="dish">
+            <div class="plate" aria-hidden="true"><svg class="food" style="--r:10deg"><use href="#art-sushi"/></svg></div>
+            <h3>Oak &amp; Barrel Signature Roll</h3>
+            <p>Seared wagyu, asparagus and crispy shallots with truffle ponzu.</p>
+            <div class="dish-foot"><span class="price-lg">$21</span><a href="#menu" class="tag" data-tab="t-sushi" style="text-decoration:none">More sushi</a></div>
+          </article>
+          <article class="dish">
+            <div class="plate" aria-hidden="true"><svg class="food" style="--r:0deg;width:58%"><use href="#art-beer"/></svg></div>
+            <h3>Barrel Porter</h3>
+            <p>Pint. Chocolate and coffee, aged on oak; 6.0% ABV.</p>
+            <div class="dish-foot"><span class="price-lg">$9</span><a href="#taps" class="tag" style="text-decoration:none">All our beers</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MENU ============ -->
+    <section class="section" id="menu">
+      <div class="wrap">
+        <div class="head">
+          <h2>The full menu</h2>
+          <p>From starters to desserts, with plenty of vegetarian, vegan and gluten-free choices.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Menu sections">
+          <button class="tab" role="tab" aria-selected="true" aria-controls="p-steaks" id="t-steaks">Steaks</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p-sushi" id="t-sushi" tabindex="-1">Sushi</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p-starters" id="t-starters" tabindex="-1">Starters</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p-mains" id="t-mains" tabindex="-1">Mains &amp; sides</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p-kids" id="t-kids" tabindex="-1">Kids</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p-desserts" id="t-desserts" tabindex="-1">Desserts</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p-drinks" id="t-drinks" tabindex="-1">Drinks</button>
+        </div>
+
+        <div class="menu-card">
+          <div class="panel active" id="p-steaks" role="tabpanel" aria-labelledby="t-steaks">
+            <p class="panel-intro">Every steak comes with one side and one sauce of your choice.</p>
+              
+              <div class="items">
+                <div class="item"><div class="item-top"><h4>10 oz Sirloin <span class="tag gf" title="Gluten-free">GF</span></h4><span class="dots"></span><span class="price">$32</span></div><p>Served with one side and one sauce</p></div>
+                <div class="item"><div class="item-top"><h4>12 oz New York Strip <span class="tag gf" title="Gluten-free">GF</span></h4><span class="dots"></span><span class="price">$42</span></div><p>Served with one side and one sauce</p></div>
+                <div class="item"><div class="item-top"><h4>14 oz Ribeye <span class="tag gf" title="Gluten-free">GF</span></h4><span class="dots"></span><span class="price">$48</span></div><p>Well marbled and full of flavour; served with one side and one sauce</p></div>
+                <div class="item"><div class="item-top"><h4>8 oz Filet Mignon <span class="tag gf" title="Gluten-free">GF</span></h4><span class="dots"></span><span class="price">$52</span></div><p>Our most tender cut; served with one side and one sauce</p></div>
+                <div class="item"><div class="item-top"><h4>8 oz Wagyu Flank <span class="tag gf" title="Gluten-free">GF</span></h4><span class="dots"></span><span class="price">$58</span></div><p>Served with one side and one sauce</p></div>
+                <div class="item"><div class="item-top"><h4>32 oz Tomahawk for Two <span class="tag gf" title="Gluten-free">GF</span></h4><span class="dots"></span><span class="price">$115</span></div><p>Carved at the table; served with two sides and two sauces</p></div>
+                <div class="item"><div class="item-top"><h4>Steak &amp; Sushi Combo</h4><span class="dots"></span><span class="price">$44</span></div><p>10 oz sirloin with a spicy tuna roll</p></div>
+              </div>
+              <div class="sauces"><h3 class="menu-sub">Steak Sauces</h3><p>One sauce comes with every steak; extra sauces are $3.</p><ul><li>Peppercorn Sauce <span class="tag gf" title="Gluten-free">GF</span></li><li>Béarnaise <span class="tag v" title="Vegetarian">V</span> <span class="tag gf" title="Gluten-free">GF</span></li><li>Chimichurri <span class="tag vg" title="Vegan">VG</span> <span class="tag gf" title="Gluten-free">GF</span></li><li>Red Wine Jus <span class="tag gf" title="Gluten-free">GF</span></li></ul></div>
+          </div>
+
+          <div class="panel" id="p-sushi" role="tabpanel" aria-labelledby="t-sushi">
+            <p class="panel-intro">Rolls, nigiri and sashimi from our sushi bar.</p>
+              <h3 class="menu-sub">Sushi Rolls</h3>
+              <div class="items">
+                <div class="item"><div class="item-top"><h4>California Roll</h4><span class="dots"></span><span class="price">$12</span></div><p>Crab, avocado and cucumber with toasted sesame</p></div>
+                <div class="item"><div class="item-top"><h4>Salmon Avocado Roll</h4><span class="dots"></span><span class="price">$13</span></div><p>Fresh salmon and avocado</p></div>
+                <div class="item"><div class="item-top"><h4>Spicy Tuna Roll <span class="tag hot" title="Spicy">Spicy</span></h4><span class="dots"></span><span class="price">$14</span></div><p>Tuna, spicy mayo, cucumber and scallion</p></div>
+                <div class="item"><div class="item-top"><h4>Dragon Roll</h4><span class="dots"></span><span class="price">$17</span></div><p>Shrimp tempura and cucumber topped with avocado and eel sauce</p></div>
+                <div class="item"><div class="item-top"><h4>Rainbow Roll</h4><span class="dots"></span><span class="price">$18</span></div><p>California roll topped with tuna, salmon, yellowtail and avocado</p></div>
+                <div class="item"><div class="item-top"><h4>Oak &amp; Barrel Signature Roll</h4><span class="dots"></span><span class="price">$21</span></div><p>Seared wagyu, asparagus and crispy shallots with truffle ponzu</p></div>
+                <div class="item"><div class="item-top"><h4>Garden Roll <span class="tag vg" title="Vegan">VG</span></h4><span class="dots"></span><span class="price">$10</span></div><p>Avocado, cucumber, pickled carrot and asparagus</p></div>
+              </div>
+<h3 class="menu-sub">Nigiri &amp; Sashimi</h3>
+              <div class="items">
+                <div class="item"><div class="item-top"><h4>Salmon Nigiri</h4><span class="dots"></span><span class="price">$8</span></div><p>Two pieces</p></div>
+                <div class="item"><div class="item-top"><h4>Tuna Nigiri</h4><span class="dots"></span><span class="price">$9</span></div><p>Two pieces</p></div>
+                <div class="item"><div class="item-top"><h4>Yellowtail Nigiri</h4><span class="dots"></span><span class="price">$9</span></div><p>Two pieces</p></div>
+                <div class="item"><div class="item-top"><h4>Eel Nigiri</h4><span class="dots"></span><span class="price">$9</span></div><p>Two pieces with eel sauce</p></div>
+                <div class="item"><div class="item-top"><h4>Shrimp Nigiri</h4><span class="dots"></span><span class="price">$7</span></div><p>Two pieces</p></div>
+                <div class="item"><div class="item-top"><h4>Chef's Sashimi Platter <span class="tag gf" title="Gluten-free">GF</span></h4><span class="dots"></span><span class="price">$32</span></div><p>Twelve pieces of the day's best fish</p></div>
+                <div class="item"><div class="item-top"><h4>Sushi Platter for Two</h4><span class="dots"></span><span class="price">$54</span></div><p>Two signature rolls, eight nigiri and six sashimi</p></div>
+              </div>
+          </div>
+
+          <div class="panel" id="p-starters" role="tabpanel" aria-labelledby="t-starters">
+            <p class="panel-intro">Small plates to start with, or to share.</p>
+              
+              <div class="items">
+                <div class="item"><div class="item-top"><h4>Barrel-Smoked Wings</h4><span class="dots"></span><span class="price">$14</span></div><p>Six hickory-smoked wings glazed in our Barrel Porter BBQ sauce</p></div>
+                <div class="item"><div class="item-top"><h4>Crispy Calamari</h4><span class="dots"></span><span class="price">$13</span></div><p>Lightly fried squid with lemon aioli and charred lime</p></div>
+                <div class="item"><div class="item-top"><h4>Beer-Battered Onion Rings <span class="tag v" title="Vegetarian">V</span></h4><span class="dots"></span><span class="price">$9</span></div><p>Thick-cut onions in our Oak Amber batter with chipotle dip</p></div>
+                <div class="item"><div class="item-top"><h4>Pretzel &amp; Beer Cheese <span class="tag v" title="Vegetarian">V</span></h4><span class="dots"></span><span class="price">$12</span></div><p>Warm soft pretzel with a smoked cheddar and ale dip</p></div>
+                <div class="item"><div class="item-top"><h4>Edamame <span class="tag vg" title="Vegan">VG</span> <span class="tag gf" title="Gluten-free">GF</span></h4><span class="dots"></span><span class="price">$7</span></div><p>Steamed soybeans with sea salt or chilli garlic</p></div>
+                <div class="item"><div class="item-top"><h4>Pork Gyoza</h4><span class="dots"></span><span class="price">$11</span></div><p>Six pan-fried dumplings with soy-ginger dipping sauce</p></div>
+                <div class="item"><div class="item-top"><h4>Beef Tataki</h4><span class="dots"></span><span class="price">$16</span></div><p>Seared rare sirloin with ponzu, crispy shallots and scallions</p></div>
+                <div class="item"><div class="item-top"><h4>Tuna Tartare</h4><span class="dots"></span><span class="price">$17</span></div><p>Yellowfin tuna, avocado and sesame with wonton crisps</p></div>
+                <div class="item"><div class="item-top"><h4>Miso Soup</h4><span class="dots"></span><span class="price">$5</span></div><p>Tofu, wakame and scallions</p></div>
+              </div>
+          </div>
+
+          <div class="panel" id="p-mains" role="tabpanel" aria-labelledby="t-mains">
+            <p class="panel-intro">Hearty plates, plus sides for the whole table.</p>
+              <h3 class="menu-sub">Mains</h3>
+              <div class="items">
+                <div class="item"><div class="item-top"><h4>The Oak Burger</h4><span class="dots"></span><span class="price">$19</span></div><p>8 oz chuck and brisket patty, aged cheddar, stout onions and fries on a brioche bun</p></div>
+                <div class="item"><div class="item-top"><h4>Fish &amp; Chips</h4><span class="dots"></span><span class="price">$21</span></div><p>Cod in our Harbour Pilsner batter with fries and tartar sauce</p></div>
+                <div class="item"><div class="item-top"><h4>Teriyaki Chicken</h4><span class="dots"></span><span class="price">$22</span></div><p>Grilled chicken thigh with teriyaki glaze, jasmine rice and pickled vegetables</p></div>
+                <div class="item"><div class="item-top"><h4>Miso-Glazed Salmon</h4><span class="dots"></span><span class="price">$28</span></div><p>Pan-roasted salmon with sesame greens and jasmine rice</p></div>
+                <div class="item"><div class="item-top"><h4>Porter-Braised Short Rib</h4><span class="dots"></span><span class="price">$32</span></div><p>Slow-braised in Barrel Porter with mashed potatoes and glazed carrots</p></div>
+                <div class="item"><div class="item-top"><h4>Wild Mushroom Risotto <span class="tag v" title="Vegetarian">V</span> <span class="tag gf" title="Gluten-free">GF</span></h4><span class="dots"></span><span class="price">$23</span></div><p>Mixed mushrooms, parmesan and truffle oil</p></div>
+                <div class="item"><div class="item-top"><h4>Tofu Katsu Curry <span class="tag vg" title="Vegan">VG</span></h4><span class="dots"></span><span class="price">$19</span></div><p>Panko-crusted tofu with Japanese curry sauce and rice</p></div>
+              </div>
+<h3 class="menu-sub">Sides</h3>
+              <div class="items">
+                <div class="item"><div class="item-top"><h4>Hand-Cut Fries <span class="tag vg" title="Vegan">VG</span></h4><span class="dots"></span><span class="price">$6</span></div></div>
+                <div class="item"><div class="item-top"><h4>Truffle Parmesan Fries <span class="tag v" title="Vegetarian">V</span></h4><span class="dots"></span><span class="price">$9</span></div></div>
+                <div class="item"><div class="item-top"><h4>Mashed Potatoes <span class="tag v" title="Vegetarian">V</span> <span class="tag gf" title="Gluten-free">GF</span></h4><span class="dots"></span><span class="price">$7</span></div></div>
+                <div class="item"><div class="item-top"><h4>Grilled Asparagus <span class="tag vg" title="Vegan">VG</span> <span class="tag gf" title="Gluten-free">GF</span></h4><span class="dots"></span><span class="price">$8</span></div></div>
+                <div class="item"><div class="item-top"><h4>Creamed Spinach <span class="tag v" title="Vegetarian">V</span></h4><span class="dots"></span><span class="price">$8</span></div></div>
+                <div class="item"><div class="item-top"><h4>Mac &amp; Cheese <span class="tag v" title="Vegetarian">V</span></h4><span class="dots"></span><span class="price">$9</span></div></div>
+                <div class="item"><div class="item-top"><h4>House Salad <span class="tag vg" title="Vegan">VG</span> <span class="tag gf" title="Gluten-free">GF</span></h4><span class="dots"></span><span class="price">$7</span></div><p>Mixed leaves with a sesame-ginger vinaigrette</p></div>
+                <div class="item"><div class="item-top"><h4>Seaweed Salad <span class="tag vg" title="Vegan">VG</span></h4><span class="dots"></span><span class="price">$7</span></div></div>
+                <div class="item"><div class="item-top"><h4>Steamed Rice <span class="tag vg" title="Vegan">VG</span> <span class="tag gf" title="Gluten-free">GF</span></h4><span class="dots"></span><span class="price">$4</span></div></div>
+              </div>
+          </div>
+
+          <div class="panel" id="p-kids" role="tabpanel" aria-labelledby="t-kids">
+            <p class="panel-intro">For guests aged 12 and under.</p>
+              
+              <div class="items">
+                <div class="item"><div class="item-top"><h4>Mini Burger &amp; Fries</h4><span class="dots"></span><span class="price">$10</span></div></div>
+                <div class="item"><div class="item-top"><h4>Chicken Tenders &amp; Fries</h4><span class="dots"></span><span class="price">$10</span></div></div>
+                <div class="item"><div class="item-top"><h4>Kids Fish &amp; Chips</h4><span class="dots"></span><span class="price">$11</span></div></div>
+                <div class="item"><div class="item-top"><h4>Kids Mac &amp; Cheese <span class="tag v" title="Vegetarian">V</span></h4><span class="dots"></span><span class="price">$9</span></div></div>
+                <div class="item"><div class="item-top"><h4>Cucumber Roll <span class="tag vg" title="Vegan">VG</span></h4><span class="dots"></span><span class="price">$7</span></div></div>
+              </div>
+          </div>
+
+          <div class="panel" id="p-desserts" role="tabpanel" aria-labelledby="t-desserts">
+            <p class="panel-intro">Save room for something sweet.</p>
+              
+              <div class="items">
+                <div class="item"><div class="item-top"><h4>Sticky Toffee Pudding <span class="tag v" title="Vegetarian">V</span></h4><span class="dots"></span><span class="price">$11</span></div><p>Warm date sponge with toffee sauce and vanilla ice cream</p></div>
+                <div class="item"><div class="item-top"><h4>Chocolate Porter Cake <span class="tag v" title="Vegetarian">V</span></h4><span class="dots"></span><span class="price">$12</span></div><p>Rich chocolate layer cake made with our Barrel Porter</p></div>
+                <div class="item"><div class="item-top"><h4>New York Cheesecake <span class="tag v" title="Vegetarian">V</span></h4><span class="dots"></span><span class="price">$11</span></div><p>With mixed berry compote</p></div>
+                <div class="item"><div class="item-top"><h4>Matcha Crème Brûlée <span class="tag v" title="Vegetarian">V</span> <span class="tag gf" title="Gluten-free">GF</span></h4><span class="dots"></span><span class="price">$10</span></div><p>Green tea custard with a caramelised sugar top</p></div>
+                <div class="item"><div class="item-top"><h4>Mochi Ice Cream Trio <span class="tag v" title="Vegetarian">V</span></h4><span class="dots"></span><span class="price">$9</span></div><p>Strawberry, mango and black sesame</p></div>
+                <div class="item"><div class="item-top"><h4>Ice Cream &amp; Sorbet <span class="tag v" title="Vegetarian">V</span> <span class="tag gf" title="Gluten-free">GF</span></h4><span class="dots"></span><span class="price">$7</span></div><p>Two scoops of your choice</p></div>
+                <div class="item"><div class="item-top"><h4>Kids Sundae <span class="tag v" title="Vegetarian">V</span></h4><span class="dots"></span><span class="price">$5</span></div><p>Vanilla ice cream, chocolate sauce and sprinkles</p></div>
+              </div>
+          </div>
+
+          <div class="panel" id="p-drinks" role="tabpanel" aria-labelledby="t-drinks">
+            <p class="panel-intro">Our own craft beers, plus sake, wine and drinks for all ages.</p>
+              <h3 class="menu-sub">Craft Beer</h3>
+              <div class="items">
+                <div class="item"><div class="item-top"><h4>Oak Amber Ale</h4><span class="dots"></span><span class="price">$8</span></div><p>Pint. Toffee malt with a smooth finish; 5.2% ABV</p></div>
+                <div class="item"><div class="item-top"><h4>Harbour Pilsner</h4><span class="dots"></span><span class="price">$7</span></div><p>Pint. Crisp and light; 4.8% ABV</p></div>
+                <div class="item"><div class="item-top"><h4>Hazy Days IPA</h4><span class="dots"></span><span class="price">$9</span></div><p>Pint. Juicy and tropical; 6.5% ABV</p></div>
+                <div class="item"><div class="item-top"><h4>Sunset Wheat</h4><span class="dots"></span><span class="price">$8</span></div><p>Pint. Orange peel and coriander; 5.0% ABV</p></div>
+                <div class="item"><div class="item-top"><h4>Barrel Porter</h4><span class="dots"></span><span class="price">$9</span></div><p>Pint. Chocolate and coffee, aged on oak; 6.0% ABV</p></div>
+                <div class="item"><div class="item-top"><h4>Seasonal Sour</h4><span class="dots"></span><span class="price">$9</span></div><p>Pint. Ask your server about this month's brew; 4.5% ABV</p></div>
+                <div class="item"><div class="item-top"><h4>Beer Flight</h4><span class="dots"></span><span class="price">$14</span></div><p>Four 5 oz tasters of your choice</p></div>
+                <div class="item"><div class="item-top"><h4>Alcohol-Free IPA</h4><span class="dots"></span><span class="price">$6</span></div><p>Bottle; 0.5% ABV</p></div>
+              </div>
+<h3 class="menu-sub">Other Drinks</h3>
+              <div class="items">
+                <div class="item"><div class="item-top"><h4>House Sake</h4><span class="dots"></span><span class="price">$12</span></div><p>Warm or chilled carafe</p></div>
+                <div class="item"><div class="item-top"><h4>House Red or White Wine</h4><span class="dots"></span><span class="price">$11</span></div><p>Glass</p></div>
+                <div class="item"><div class="item-top"><h4>Homemade Lemonade</h4><span class="dots"></span><span class="price">$4.50</span></div></div>
+                <div class="item"><div class="item-top"><h4>Soft Drinks</h4><span class="dots"></span><span class="price">$3.50</span></div></div>
+                <div class="item"><div class="item-top"><h4>Japanese Green Tea</h4><span class="dots"></span><span class="price">$4</span></div><p>Pot</p></div>
+                <div class="item"><div class="item-top"><h4>Coffee</h4><span class="dots"></span><span class="price">$3.50</span></div></div>
+                <div class="item"><div class="item-top"><h4>Kids Milkshake</h4><span class="dots"></span><span class="price">$6</span></div><p>Vanilla, chocolate or strawberry</p></div>
+              </div>
+          </div>
+        </div>
+        <p class="menu-note"><span><span class="tag">V</span>Vegetarian</span><span><span class="tag">VG</span>Vegan</span><span><span class="tag">GF</span>Gluten-free</span><span>Please tell your server about any allergies.</span></p>
+      </div>
+    </section>
+
+    <!-- ============ TAPROOM ============ -->
+    <section class="section" id="taps">
+      <div class="wrap">
+        <div class="head">
+          <h2>Six beers of our own</h2>
+          <p>They go into the food too: Barrel Porter BBQ wings, Oak Amber onion rings and Harbour Pilsner fish &amp; chips.</p>
+        </div>
+        <div class="tap-grid">
+          <div class="tap-card">
+            <ul class="tap-list">
+              <li><i class="glass" style="--c:#F2D27A"></i><div><b>Harbour Pilsner</b><span>Crisp and light</span></div><span class="abv">4.8%</span><span class="price">$7</span></li>
+              <li><i class="glass" style="--c:#F4C56A"></i><div><b>Sunset Wheat</b><span>Orange peel and coriander</span></div><span class="abv">5.0%</span><span class="price">$8</span></li>
+              <li><i class="glass" style="--c:#F0B94F"></i><div><b>Hazy Days IPA</b><span>Juicy and tropical</span></div><span class="abv">6.5%</span><span class="price">$9</span></li>
+              <li><i class="glass" style="--c:#C9782C"></i><div><b>Oak Amber Ale</b><span>Toffee malt with a smooth finish</span></div><span class="abv">5.2%</span><span class="price">$8</span></li>
+              <li><i class="glass" style="--c:#2B160C"></i><div><b>Barrel Porter</b><span>Chocolate and coffee, aged on oak</span></div><span class="abv">6.0%</span><span class="price">$9</span></li>
+              <li><i class="glass" style="--c:#D9677A"></i><div><b>Seasonal Sour</b><span>Ask your server about this month's brew</span></div><span class="abv">4.5%</span><span class="price">$9</span></li>
+              <li><i class="glass" style="--c:#F0B94F"></i><div><b>Alcohol-Free IPA</b><span>Bottle</span></div><span class="abv">0.5%</span><span class="price">$6</span></li>
+            </ul>
+          </div>
+          <div class="tap-side">
+            <div class="flight">
+              <div class="flight-glasses" aria-hidden="true">
+                <i style="--c:#F2D27A;height:44px"></i><i style="--c:#F0B94F;height:50px"></i><i style="--c:#C9782C;height:46px"></i><i style="--c:#2B160C;height:52px"></i>
+              </div>
+              <div><h3>Beer flight, $14</h3><p>Four 5 oz tasters of your choice. A good way to find your pint.</p></div>
+            </div>
+            <div class="pairings">
+              <h3>What to drink with what</h3>
+              <ul>
+                <li><b>14 oz Ribeye and Barrel Porter</b>Chocolate and coffee next to the char.</li>
+                <li><b>Dragon Roll and Harbour Pilsner</b>Clean and crisp, so the roll stays the star.</li>
+                <li><b>The Oak Burger and Hazy Days IPA</b>A classic for a reason.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAMILIES ============ -->
+    <section class="section" id="family">
+      <div class="wrap">
+        <div class="head">
+          <h2>Bring the whole family</h2>
+          <p>Oak &amp; Barrel was built by parents. Spilled drinks and birthday songs are part of a normal evening here.</p>
+        </div>
+        <div class="family-grid">
+          <div class="kids-card">
+            <h3>Kids menu</h3>
+            <p>For guests aged 12 and under.</p>
+            <ul class="kids-list">
+              <li><span>Mini Burger &amp; Fries</span><span class="dots"></span><span class="price">$10</span></li>
+              <li><span>Chicken Tenders &amp; Fries</span><span class="dots"></span><span class="price">$10</span></li>
+              <li><span>Kids Fish &amp; Chips</span><span class="dots"></span><span class="price">$11</span></li>
+              <li><span>Kids Mac &amp; Cheese <span class="tag" title="Vegetarian">V</span></span><span class="dots"></span><span class="price">$9</span></li>
+              <li><span>Cucumber Roll <span class="tag" title="Vegan">VG</span></span><span class="dots"></span><span class="price">$7</span></li>
+              <li><span>Kids Sundae <span class="tag" title="Vegetarian">V</span></span><span class="dots"></span><span class="price">$5</span></li>
+              <li><span>Kids Milkshake</span><span class="dots"></span><span class="price">$6</span></li>
+            </ul>
+          </div>
+          <div class="perks">
+            <div class="perk">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.5l6 6L9 21H3v-6z"/><path d="M12 6l6 6"/></svg>
+              <h3>Crayons on every table</h3>
+              <p>Every table gets crayons and a kraft-paper top. The best drawings go on our wall.</p>
+            </div>
+            <div class="perk">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V10a8 8 0 0 1 16 0v11"/><path d="M4 15h16M9 21v-6M15 21v-6"/></svg>
+              <h3>Booths for big groups</h3>
+              <p>Roomy booths, high chairs and boosters, and space to park a stroller.</p>
+            </div>
+            <div class="perk">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M5 21v-7h14v7"/><path d="M5 14c2 2 4 2 7 0s5-2 7 0"/><path d="M12 10V7"/><path d="M12 4.5c.6-.6.6-1.4 0-2-.6.6-.6 1.4 0 2z"/></svg>
+              <h3>Birthdays</h3>
+              <p>Tell us when you book and we'll bring out a candle and a song.</p>
+            </div>
+            <div class="perk">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/></svg>
+              <h3>Made for sharing</h3>
+              <p>The Tomahawk for Two ($115) is carved at the table. The Sushi Platter for Two is $54.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REVIEWS ============ -->
+    <!-- Placeholder testimonials: replace with real guest reviews before going live. -->
+    <section class="section" id="reviews">
+      <div class="wrap">
+        <div class="head">
+          <h2>What our regulars say</h2>
+          <p>A few notes from families who keep coming back.</p>
+        </div>
+        <div class="quotes">
+          <figure class="quote">
+            <figcaption class="who"><span class="avatar" aria-hidden="true">M</span><span><b>Maria L.</b><span>Regular since 2019</span></span></figcaption>
+            <blockquote>"The only place where my husband gets his ribeye, I get my sushi, and our kids get crayons. It's become our Friday night tradition."</blockquote>
+          </figure>
+          <figure class="quote">
+            <figcaption class="who"><span class="avatar" aria-hidden="true">J</span><span><b>James &amp; Priya</b><span>Parents of two</span></span></figcaption>
+            <blockquote>"A Barrel Porter next to the fire in winter is hard to beat. The staff remember our names and our toddler's favourite roll."</blockquote>
+          </figure>
+          <figure class="quote">
+            <figcaption class="who"><span class="avatar" aria-hidden="true">R</span><span><b>Rebecca T.</b><span>Birthday dinner</span></span></figcaption>
+            <blockquote>"We shared the Tomahawk for Two on Dad's 70th. Three generations around one table, carved right in front of us."</blockquote>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VISIT / BOOK ============ -->
+    <section class="section" id="visit">
+      <div class="wrap">
+        <div class="booking textured">
+          <div class="booking-info">
+            <h2>Your table by the fire</h2>
+            <p>Walk-ins are always welcome. Book ahead on weekends and for groups of six or more, or <a href="book.html">pick your exact table on our floor plan</a>.</p>
+            <ul class="facts">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <div>
+                  <b>Hours</b>
+                  <div class="hours-row"><span>Tuesday to Sunday</span><span>12:00–22:00</span><span>Monday</span><span>Closed</span></div>
+                  <span class="open-now" id="openNow">Checking hours…</span>
+                </div>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                <div><b>Find us</b><span>1 Barrel Lane, Riverside</span></div>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+                <div><b>Call us</b><a href="tel:+15550142">+1 555 0142</a><span>. Call ahead for large groups.</span></div>
+              </li>
+            </ul>
+            <div class="plate booking-plate" aria-hidden="true"><svg class="food"><use href="#art-sushi"/></svg></div>
+          </div>
+
+          <div class="form-card" id="reserve">
+            <form id="reserveForm" novalidate>
+              <h3>Book a table</h3>
+              <p>We'll text you to confirm.</p>
+              <div class="form-grid">
+                <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+                <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+                <div class="field"><label for="date">Date</label><input id="date" name="date" type="date" required></div>
+                <div class="field"><label for="time">Time</label>
+                  <select id="time" name="time" required>
+                    <option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option><option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option><option selected>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option>
+                  </select>
+                </div>
+                <div class="field"><label for="adults">Adults</label>
+                  <select id="adults" name="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select>
+                </div>
+                <div class="field"><label for="kids">Kids (12 and under)</label>
+                  <select id="kids" name="kids"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select>
+                </div>
+                <fieldset class="field full" style="border:0;padding:0;margin:0">
+                  <legend class="field-label" style="padding:0;margin-bottom:6px">Anything we should know?</legend>
+                  <div class="checks">
+                    <label class="chip"><input type="checkbox" name="extras" value="High chair"><span>High chair</span></label>
+                    <label class="chip"><input type="checkbox" name="extras" value="Booster seat"><span>Booster seat</span></label>
+                    <label class="chip"><input type="checkbox" name="extras" value="By the fireplace"><span>By the fireplace</span></label>
+                    <label class="chip"><input type="checkbox" name="extras" value="Celebrating"><span>A celebration</span></label>
+                  </div>
+                </fieldset>
+                <div class="field full"><label for="notes">Notes</label><textarea id="notes" name="notes" placeholder="Allergies, accessibility needs, a name for the birthday candle"></textarea></div>
+              </div>
+              <button type="submit" class="btn btn-primary">Request this table<span class="btn-dot"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+            </form>
+            <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+              <h3>Table requested</h3>
+              <p id="successMsg">We've got your request and will text you to confirm shortly.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a href="#top" class="wordmark">Oak &amp; Barrel</a>
+          <p>Steaks, sushi and craft beer by the fire. A family kitchen in Riverside.</p>
+        </div>
+        <div>
+          <h4>Visit</h4>
+          <ul><li>1 Barrel Lane, Riverside</li><li><a href="tel:+15550142">+1 555 0142</a></li><li>Tuesday to Sunday, 12:00–22:00</li><li>Closed Mondays</li></ul>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul><li><a href="#menu">Menu</a></li><li><a href="#taps">On tap</a></li><li><a href="#family">Families</a></li><li><a href="book.html">Book a table</a></li></ul>
+        </div>
+        <div>
+          <h4>Hear about new brews</h4>
+          <p>One email when the seasonal sour changes.</p>
+          <form class="newsletter" id="newsletter">
+            <input type="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button class="btn btn-primary" type="submit">Sign up</button>
+          </form>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© <span id="year"></span> Oak &amp; Barrel. Please enjoy our beer responsibly.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Mobile menu
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    const setMenu = open => {
+      links.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open);
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    toggle.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+    // Garnish specks on plates (seeded so they don't jump between loads)
+    let seed = 7;
+    const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    document.querySelectorAll('.plate[data-specks]').forEach(p => {
+      for (let i = 0; i < +p.dataset.specks; i++) {
+        const s = document.createElement('i');
+        s.className = 'speck';
+        const a = rand() * Math.PI * 2, r = 18 + rand() * 20;
+        s.style.left = (50 + Math.cos(a) * r) + '%';
+        s.style.top = (50 + Math.sin(a) * r) + '%';
+        s.style.transform = `rotate(${rand() * 180}deg)`;
+        p.appendChild(s);
+      }
+    });
+
+    // Menu tabs (with arrow-key support)
+    const tabs = [...document.querySelectorAll('.tab')];
+    const select = tab => {
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).classList.toggle('active', on);
+      });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        select(next); next.focus();
+      });
+    });
+    document.querySelectorAll('[data-tab]').forEach(a => a.addEventListener('click', () => select(document.getElementById(a.dataset.tab))));
+
+    // Open-now indicator: Tuesday–Sunday 12:00–22:00, closed Mondays
+    const hours = { 0: [12, 22], 1: null, 2: [12, 22], 3: [12, 22], 4: [12, 22], 5: [12, 22], 6: [12, 22] };
+    const now = new Date();
+    const h = now.getHours() + now.getMinutes() / 60;
+    const todayHours = hours[now.getDay()];
+    const badge = document.getElementById('openNow');
+    if (todayHours && h >= todayHours[0] && h < todayHours[1]) badge.textContent = 'Open now';
+    else { badge.textContent = now.getDay() === 1 ? 'Closed today' : 'Closed right now'; badge.classList.add('closed'); }
+
+    // Booking form (front-end only)
+    const form = document.getElementById('reserveForm');
+    const dateInput = document.getElementById('date');
+    const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().split('T')[0];
+    dateInput.min = iso(now);
+    const firstDay = new Date(now);
+    if (firstDay.getDay() === 1) firstDay.setDate(firstDay.getDate() + 1);
+    dateInput.value = iso(firstDay);
+    const isMonday = v => new Date(v + 'T12:00').getDay() === 1;
+    const dateHint = document.createElement('small');
+    dateHint.className = 'date-hint';
+    dateHint.id = 'dateHint';
+    dateHint.textContent = "We're closed on Mondays. Pick another day.";
+    dateHint.hidden = true;
+    dateInput.setAttribute('aria-describedby', 'dateHint');
+    dateInput.after(dateHint);
+    const checkDate = () => {
+      const closed = !!dateInput.value && isMonday(dateInput.value);
+      dateHint.hidden = !closed;
+      dateInput.classList.toggle('invalid', closed);
+      return !closed;
+    };
+    dateInput.addEventListener('input', checkDate);
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const bad = [...form.querySelectorAll('[required]')].find(f => !f.value.trim());
+      if (bad) { bad.classList.add('invalid'); bad.focus(); return; }
+      if (!checkDate()) { dateInput.focus(); return; }
+      const f = form.elements;
+      const name = f.name.value.trim().split(' ')[0];
+      const when = new Date(f.date.value + 'T12:00').toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+      const adults = `${f.adults.value} adult${f.adults.value === '1' ? '' : 's'}`;
+      const kids = f.kids.value !== '0' ? ` and ${f.kids.value} kid${f.kids.value === '1' ? '' : 's'}` : '';
+      document.getElementById('successMsg').textContent =
+        `Thanks, ${name}. We've noted a table for ${adults}${kids} on ${when} at ${f.time.value}. We'll text you to confirm shortly.`;
+      form.hidden = true;
+      document.getElementById('formSuccess').classList.add('show');
+    });
+    form.querySelectorAll('[required]').forEach(f => f.addEventListener('input', () => f.classList.remove('invalid')));
+
+    document.getElementById('newsletter').addEventListener('submit', e => {
+      e.preventDefault();
+      e.target.querySelector('button').textContent = 'Signed up';
+      e.target.querySelector('input').value = '';
+    });
+
+    document.getElementById('year').textContent = now.getFullYear();
+
+    // Promo film: plays only when the guest asks (DESIGN.md › Promo film)
+    const promo = document.getElementById('promo');
+    const promoPlay = document.getElementById('promoPlay');
+    promoPlay.addEventListener('click', () => {
+      promoPlay.hidden = true;
+      promo.controls = true;
+      promo.play();
+      promo.focus();
+    });
+    promo.addEventListener('ended', () => {
+      promo.controls = false;
+      promoPlay.hidden = false;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+category,item,description,price_usd,dietary
+Starters,Barrel-Smoked Wings,"Six hickory-smoked wings glazed in our Barrel Porter BBQ sauce",14.00,
+Starters,Crispy Calamari,"Lightly fried squid with lemon aioli and charred lime",13.00,
+Starters,Beer-Battered Onion Rings,"Thick-cut onions in our Oak Amber batter with chipotle dip",9.00,V
+Starters,Pretzel & Beer Cheese,"Warm soft pretzel with a smoked cheddar and ale dip",12.00,V
+Starters,Edamame,"Steamed soybeans with sea salt or chilli garlic",7.00,VG; GF
+Starters,Pork Gyoza,"Six pan-fried dumplings with soy-ginger dipping sauce",11.00,
+Starters,Beef Tataki,"Seared rare sirloin with ponzu, crispy shallots and scallions",16.00,
+Starters,Tuna Tartare,"Yellowfin tuna, avocado and sesame with wonton crisps",17.00,
+Starters,Miso Soup,"Tofu, wakame and scallions",5.00,
+Sushi Rolls,California Roll,"Crab, avocado and cucumber with toasted sesame",12.00,
+Sushi Rolls,Salmon Avocado Roll,"Fresh salmon and avocado",13.00,
+Sushi Rolls,Spicy Tuna Roll,"Tuna, spicy mayo, cucumber and scallion",14.00,Spicy
+Sushi Rolls,Dragon Roll,"Shrimp tempura and cucumber topped with avocado and eel sauce",17.00,
+Sushi Rolls,Rainbow Roll,"California roll topped with tuna, salmon, yellowtail and avocado",18.00,
+Sushi Rolls,Oak & Barrel Signature Roll,"Seared wagyu, asparagus and crispy shallots with truffle ponzu",21.00,
+Sushi Rolls,Garden Roll,"Avocado, cucumber, pickled carrot and asparagus",10.00,VG
+Nigiri & Sashimi,Salmon Nigiri,"Two pieces",8.00,
+Nigiri & Sashimi,Tuna Nigiri,"Two pieces",9.00,
+Nigiri & Sashimi,Yellowtail Nigiri,"Two pieces",9.00,
+Nigiri & Sashimi,Eel Nigiri,"Two pieces with eel sauce",9.00,
+Nigiri & Sashimi,Shrimp Nigiri,"Two pieces",7.00,
+Nigiri & Sashimi,Chef's Sashimi Platter,"Twelve pieces of the day's best fish",32.00,GF
+Nigiri & Sashimi,Sushi Platter for Two,"Two signature rolls, eight nigiri and six sashimi",54.00,
+Steaks,10 oz Sirloin,"Served with one side and one sauce",32.00,GF
+Steaks,12 oz New York Strip,"Served with one side and one sauce",42.00,GF
+Steaks,14 oz Ribeye,"Well marbled and full of flavour; served with one side and one sauce",48.00,GF
+Steaks,8 oz Filet Mignon,"Our most tender cut; served with one side and one sauce",52.00,GF
+Steaks,8 oz Wagyu Flank,"Served with one side and one sauce",58.00,GF
+Steaks,32 oz Tomahawk for Two,"Carved at the table; served with two sides and two sauces",115.00,GF
+Steaks,Steak & Sushi Combo,"10 oz sirloin with a spicy tuna roll",44.00,
+Steak Sauces,Peppercorn Sauce,"One sauce comes with every steak; extra sauces are $3",3.00,GF
+Steak Sauces,Béarnaise,"One sauce comes with every steak; extra sauces are $3",3.00,V; GF
+Steak Sauces,Chimichurri,"One sauce comes with every steak; extra sauces are $3",3.00,VG; GF
+Steak Sauces,Red Wine Jus,"One sauce comes with every steak; extra sauces are $3",3.00,GF
+Mains,The Oak Burger,"8 oz chuck and brisket patty, aged cheddar, stout onions and fries on a brioche bun",19.00,
+Mains,Fish & Chips,"Cod in our Harbour Pilsner batter with fries and tartar sauce",21.00,
+Mains,Teriyaki Chicken,"Grilled chicken thigh with teriyaki glaze, jasmine rice and pickled vegetables",22.00,
+Mains,Miso-Glazed Salmon,"Pan-roasted salmon with sesame greens and jasmine rice",28.00,
+Mains,Porter-Braised Short Rib,"Slow-braised in Barrel Porter with mashed potatoes and glazed carrots",32.00,
+Mains,Wild Mushroom Risotto,"Mixed mushrooms, parmesan and truffle oil",23.00,V; GF
+Mains,Tofu Katsu Curry,"Panko-crusted tofu with Japanese curry sauce and rice",19.00,VG
+Sides,Hand-Cut Fries,,6.00,VG
+Sides,Truffle Parmesan Fries,,9.00,V
+Sides,Mashed Potatoes,,7.00,V; GF
+Sides,Grilled Asparagus,,8.00,VG; GF
+Sides,Creamed Spinach,,8.00,V
+Sides,Mac & Cheese,,9.00,V
+Sides,House Salad,"Mixed leaves with a sesame-ginger vinaigrette",7.00,VG; GF
+Sides,Seaweed Salad,,7.00,VG
+Sides,Steamed Rice,,4.00,VG; GF
+Kids Menu,Mini Burger & Fries,"For ages 12 and under",10.00,
+Kids Menu,Chicken Tenders & Fries,"For ages 12 and under",10.00,
+Kids Menu,Kids Fish & Chips,"For ages 12 and under",11.00,
+Kids Menu,Kids Mac & Cheese,"For ages 12 and under",9.00,V
+Kids Menu,Cucumber Roll,"For ages 12 and under",7.00,VG
+Desserts,Sticky Toffee Pudding,"Warm date sponge with toffee sauce and vanilla ice cream",11.00,V
+Desserts,Chocolate Porter Cake,"Rich chocolate layer cake made with our Barrel Porter",12.00,V
+Desserts,New York Cheesecake,"With mixed berry compote",11.00,V
+Desserts,Matcha Crème Brûlée,"Green tea custard with a caramelised sugar top",10.00,V; GF
+Desserts,Mochi Ice Cream Trio,"Strawberry, mango and black sesame",9.00,V
+Desserts,Ice Cream & Sorbet,"Two scoops of your choice",7.00,V; GF
+Desserts,Kids Sundae,"Vanilla ice cream, chocolate sauce and sprinkles",5.00,V
+Craft Beer,Oak Amber Ale,"Pint. Toffee malt with a smooth finish; 5.2% ABV",8.00,
+Craft Beer,Harbour Pilsner,"Pint. Crisp and light; 4.8% ABV",7.00,
+Craft Beer,Hazy Days IPA,"Pint. Juicy and tropical; 6.5% ABV",9.00,
+Craft Beer,Sunset Wheat,"Pint. Orange peel and coriander; 5.0% ABV",8.00,
+Craft Beer,Barrel Porter,"Pint. Chocolate and coffee, aged on oak; 6.0% ABV",9.00,
+Craft Beer,Seasonal Sour,"Pint. Ask your server about this month's brew; 4.5% ABV",9.00,
+Craft Beer,Beer Flight,"Four 5 oz tasters of your choice",14.00,
+Craft Beer,Alcohol-Free IPA,"Bottle; 0.5% ABV",6.00,
+Other Drinks,House Sake,"Warm or chilled carafe",12.00,
+Other Drinks,House Red or White Wine,"Glass",11.00,
+Other Drinks,Homemade Lemonade,,4.50,
+Other Drinks,Soft Drinks,,3.50,
+Other Drinks,Japanese Green Tea,"Pot",4.00,
+Other Drinks,Coffee,,3.50,
+Other Drinks,Kids Milkshake,"Vanilla, chocolate or strawberry",6.00,
